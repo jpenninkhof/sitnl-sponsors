@@ -7,8 +7,8 @@
     "applicationVersion": {
       "version": "1.0.0"
     },
-    "title": "sitnl",
-    "description": "Launchpad for sitnl"
+    "title": "sitNL",
+    "description": "sitNL sponsors and registrations"
   },
   "sap.ui": {
     "technology": "UI5",

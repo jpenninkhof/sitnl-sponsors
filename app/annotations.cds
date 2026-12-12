@@ -12,7 +12,7 @@ annotate sitnlSrv.Sponsors with {
   logo @title: 'Logo';
   sponsortype @title: 'Sponsor Type';
   website @title: 'Website';
-  twitterHandle @title: 'Twitter Handle';
+  blueskyHandle @title: 'Bluesky Handle';
   linkedInHandle @title: 'LinkedIn Handle';
   youtubeHandle @title: 'YouTube Handle';
   instagramHandle @title: 'Instagram Handle';
@@ -27,7 +27,7 @@ annotate sitnlSrv.Sponsors with @UI.LineItem: [
     { $Type: 'UI.DataField', Value: logo },
     { $Type: 'UI.DataField', Value: sponsortype },
     { $Type: 'UI.DataField', Value: website },
-    { $Type: 'UI.DataField', Value: twitterHandle },
+    { $Type: 'UI.DataField', Value: blueskyHandle },
     { $Type: 'UI.DataField', Value: linkedInHandle },
     { $Type: 'UI.DataField', Value: youtubeHandle },
     { $Type: 'UI.DataField', Value: instagramHandle },
@@ -43,7 +43,7 @@ annotate sitnlSrv.Sponsors with @UI.FieldGroup #Main: {
     { $Type: 'UI.DataField', Value: logo },
     { $Type: 'UI.DataField', Value: sponsortype },
     { $Type: 'UI.DataField', Value: website },
-    { $Type: 'UI.DataField', Value: twitterHandle },
+    { $Type: 'UI.DataField', Value: blueskyHandle },
     { $Type: 'UI.DataField', Value: linkedInHandle },
     { $Type: 'UI.DataField', Value: youtubeHandle },
     { $Type: 'UI.DataField', Value: instagramHandle },

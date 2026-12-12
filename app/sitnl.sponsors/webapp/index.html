@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Sponsors</title>
+    <script>
+        // When opened directly from the HTML5 repository, go to the sitNL launchpad home instead
+        if (/\/lcapsitnl\.sitnlsponsors-[^/]+\//.test(location.pathname)) {
+            location.replace(location.pathname.replace(/lcapsitnl\.sitnlsponsors-[^/]+\/.*$/, "lcapsitnl.sitnlLaunchpad-1.0.0/launchpadPage.html"));
+        }
+    </script>
     <style>
         html, body, body > div, #container, #container-uiarea {
             height: 100%;

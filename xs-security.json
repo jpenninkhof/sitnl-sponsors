@@ -1,7 +1,28 @@
 {
-  "scopes": [],
-  "attributes": [],
-  "role-templates": [],
   "xsappname": "sitnl",
-  "tenant-mode": "dedicated"
+  "tenant-mode": "dedicated",
+  "description": "sitNL: sponsors and visitor registrations",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Organizer",
+      "description": "Manage sponsors and view visitor registrations"
+    },
+    {
+      "name": "$XSAPPNAME.RegistrationWriter",
+      "description": "Submit visitor registrations (technical, used by sitnl.nl)"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Organizer",
+      "description": "sitNL organizer: sponsors and registrations",
+      "scope-references": [
+        "$XSAPPNAME.Organizer"
+      ]
+    }
+  ],
+  "authorities": [
+    "$XSAPPNAME.RegistrationWriter"
+  ]
 }

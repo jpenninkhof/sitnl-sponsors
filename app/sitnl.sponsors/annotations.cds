@@ -33,7 +33,7 @@ annotate service.Sponsors with @(
         },
         {
             $Type : 'UI.DataField',
-            Value : twitterHandle,
+            Value : blueskyHandle,
             ![@UI.Hidden],
         },
         {
@@ -106,7 +106,7 @@ annotate service.Sponsors with @(
             },
             {
                 $Type : 'UI.DataField',
-                Value : twitterHandle,
+                Value : blueskyHandle,
             },
         ],
     },

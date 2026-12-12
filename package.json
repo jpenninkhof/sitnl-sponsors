@@ -1,7 +1,7 @@
 {
   "name": "sitnl",
   "version": "1.0.0",
-  "description": "A simple CAP project.",
+  "description": "sitNL: sponsors and visitor registrations",
   "repository": "<Add your repository here>",
   "license": "UNLICENSED",
   "private": true,
@@ -29,7 +29,8 @@
     "start-local": "npm run generate-entry-point && npm run cds-watch",
     "generate-entry-point": "dev-cap-tools gen-entrypoint",
     "cds-watch": "cds watch --open",
-    "watch-sitnl.sponsors": "cds watch --open sitnl.sponsors/webapp/index.html?sap-ui-xx-viewCache=false"
+    "watch-sitnl.sponsors": "cds watch --open sitnl.sponsors/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-sitnl.registrations": "cds watch --open sitnl.registrations/webapp/index.html?sap-ui-xx-viewCache=false"
   },
   "cds": {
     "sql": {
@@ -45,7 +46,25 @@
       },
       "auth": {
         "[development]": {
-          "kind": "dummy"
+          "kind": "mocked",
+          "users": {
+            "organizer": {
+              "password": "organizer",
+              "roles": [
+                "Organizer"
+              ]
+            },
+            "netlify": {
+              "password": "netlify",
+              "roles": [
+                "RegistrationWriter"
+              ]
+            },
+            "visitor": {
+              "password": "visitor",
+              "roles": []
+            }
+          }
         },
         "[production]": {
           "kind": "xsuaa"
@@ -55,6 +74,7 @@
   },
   "lcap": true,
   "sapux": [
-    "app/sitnl.sponsors"
+    "app/sitnl.sponsors",
+    "app/sitnl.registrations"
   ]
 }

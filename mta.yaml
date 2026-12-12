@@ -1,7 +1,7 @@
 _schema-version: '3.1'
 ID: sitnl
 version: 1.0.0
-description: A simple CAP project.
+description: 'sitNL: sponsors and visitor registrations'
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
@@ -154,6 +154,22 @@ modules:
       _artifactName: launchpad.zip
       supported-platforms: []
       build-result: ../../build/dist
+  - name: sitnl-sitnl.registrations
+    type: html5
+    path: app/sitnl.registrations
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/sitnlregistrations.zip *"
+      _artifactName: sitnlregistrations.zip
+      supported-platforms: []
+      build-result: dist-zip
   - name: sitnl-aux-ui-deployer
     type: com.sap.application.content
     path: build/ui-deployer
@@ -167,6 +183,10 @@ modules:
         - name: sitnl-launchpad
           artifacts:
             - launchpad.zip
+          target-path: resources
+        - name: sitnl-sitnl.registrations
+          artifacts:
+            - sitnlregistrations.zip
           target-path: resources
     requires:
       - name: sitnl-service-html5-apps-repo-host
@@ -185,7 +205,14 @@ resources:
           redirect-uris:
             - https://*.${default-domain}/login/*
         xsappname: sitnl-${space}
-        role-collections: []
+        role-collections:
+          - name: sitNL Organizer
+            description: Manage sitNL sponsors and view visitor registrations
+            role-template-references:
+              - $XSAPPNAME.Organizer
+      # Client credentials for the Netlify Function that submits registrations
+      service-keys:
+        - name: sitnl-netlify-key
   - type: org.cloudfoundry.managed-service
     name: sitnl-service-db
     parameters:

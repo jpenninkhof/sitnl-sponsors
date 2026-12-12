@@ -51,6 +51,10 @@
         ></script>
         <script>
             sap.ui.getCore().attachInit(function() {
+                // The sandbox shell has no real logout: end the approuter session instead.
+                sap.ushell.Container.logout = function() {
+                    window.location.href = "do/logout";
+                };
                 sap.ushell.Container.createRenderer("fiori2", true).then(function(oRenderer) {
                   oRenderer.placeAt('content');
                 });

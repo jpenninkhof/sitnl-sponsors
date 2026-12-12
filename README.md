@@ -87,7 +87,8 @@ Local auth is mocked: `organizer`/`organizer` (Organizer),
 Test data in `test/data/`.
 
 ```sh
-curl -u netlify:netlify -X POST localhost:4004/registration/register \
+MOCK_USER=netlify   # mocked dev user, password equals the user name
+curl --user "$MOCK_USER:$MOCK_USER" -X POST localhost:4004/registration/register \
   -H 'Content-Type: application/json' \
   -d '{"name":"Test","email":"test@example.com","lunch":true,"consent":true}'
 ```

@@ -2,6 +2,7 @@ using { sitnl as my } from '../db/schema.cds';
 
 @path : '/api'
 @protocol : 'rest'
+@impl : './api.js'
 service sitnlApi
 {
     annotate sponsors
@@ -26,6 +27,27 @@ service sitnlApi
             active
         }
         where active = true;
+
+    // Open events with their sessions, for the registration form on sitnl.nl.
+    // No registrations or counts: only whether a session is full.
+    @readonly
+    @restrict : [ { grant : [ 'READ' ], to : [ 'any' ] } ]
+    entity events as
+        projection on my.Events
+        {
+            ID, code, title, eventDate, meals, stories
+        }
+        where open = true;
+
+    @readonly
+    @restrict : [ { grant : [ 'READ' ], to : [ 'any' ] } ]
+    entity sessions as
+        projection on my.Sessions
+        {
+            ID, title, description, startsAt, event.ID as event_ID,
+            false as full : Boolean
+        }
+        where event.open = true;
 }
 
 annotate sitnlApi with @requires :

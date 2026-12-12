@@ -30,6 +30,7 @@
     "generate-entry-point": "dev-cap-tools gen-entrypoint",
     "cds-watch": "cds watch --open",
     "watch-sitnl.sponsors": "cds watch --open sitnl.sponsors/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-sitnl.events": "cds watch --open sitnl.events/webapp/index.html?sap-ui-xx-viewCache=false",
     "watch-sitnl.registrations": "cds watch --open sitnl.registrations/webapp/index.html?sap-ui-xx-viewCache=false"
   },
   "cds": {
@@ -75,6 +76,7 @@
   "lcap": true,
   "sapux": [
     "app/sitnl.sponsors",
-    "app/sitnl.registrations"
+    "app/sitnl.registrations",
+    "app/sitnl.events"
   ]
 }

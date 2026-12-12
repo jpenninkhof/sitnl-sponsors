@@ -13,6 +13,8 @@
 service RegistrationService
 {
     action register(
+        event               : String(40),
+        sessions            : many String(36),
         name                : String(100),
         email               : String(254),
         lunch               : Boolean,

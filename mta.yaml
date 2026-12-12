@@ -170,6 +170,22 @@ modules:
       _artifactName: sitnlregistrations.zip
       supported-platforms: []
       build-result: dist-zip
+  - name: sitnl-sitnl.events
+    type: html5
+    path: app/sitnl.events
+    build-parameters:
+      builder: custom
+      commands:
+        - rm -rf dist-zip dist
+        - npm install
+        - >-
+          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
+          --include-task=generateCachebusterInfo
+        - mkdir dist-zip
+        - bash -c "cd dist && npx bestzip ../dist-zip/sitnlevents.zip *"
+      _artifactName: sitnlevents.zip
+      supported-platforms: []
+      build-result: dist-zip
   - name: sitnl-aux-ui-deployer
     type: com.sap.application.content
     path: build/ui-deployer
@@ -187,6 +203,10 @@ modules:
         - name: sitnl-sitnl.registrations
           artifacts:
             - sitnlregistrations.zip
+          target-path: resources
+        - name: sitnl-sitnl.events
+          artifacts:
+            - sitnlevents.zip
           target-path: resources
     requires:
       - name: sitnl-service-html5-apps-repo-host

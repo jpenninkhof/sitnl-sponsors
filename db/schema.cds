@@ -25,7 +25,59 @@ annotate Sponsors with @assert.unique :
 };
 
 /**
- * Visitor registrations for the event, submitted once via the
+ * An event people can register for: a sitNL edition or a codejam round.
+ * Registration only works while `open` is true. Managed by organizers.
+ */
+entity Events : cuid
+{
+    code : String(40)
+        @mandatory;      // used by the registration form, e.g. sitnl-2027
+    title : String(100)
+        @mandatory;
+    eventDate : Date;
+    open : Boolean default false;
+    // Whether the form asks for lunch/dinner and dietary requirements
+    meals : Boolean default true;
+    // Whether the form offers to share a story on stage
+    stories : Boolean default false;
+    sessions : Composition of many Sessions on sessions.event = $self;
+}
+
+annotate Events with @assert.unique :
+{
+    code : [ code ],
+};
+
+/**
+ * A session within an event (a codejam topic). Visitors choose the
+ * sessions they want to join when they register.
+ */
+entity Sessions : cuid
+{
+    event : Association to Events
+        @mandatory;
+    title : String(150)
+        @mandatory;
+    description : String(1000);
+    startsAt : String(40);
+    // Empty means unlimited
+    capacity : Integer;
+}
+
+/** The sessions a visitor chose with a registration. */
+entity RegistrationSessions : cuid
+{
+    registration : Association to Registrations;
+    session : Association to Sessions;
+}
+
+annotate RegistrationSessions with @assert.unique :
+{
+    choice : [ registration, session ],
+};
+
+/**
+ * Visitor registrations for an event, submitted once via the
  * registration form on sitnl.nl. Contains personal data (GDPR):
  * only readable for the Organizer role, never through a public API.
  */
@@ -33,6 +85,8 @@ annotate Sponsors with @assert.unique :
 @PersonalData.DataSubjectRole : 'Visitor'
 entity Registrations : cuid, managed
 {
+    event : Association to Events
+        @mandatory;
     name : String(100)
         @mandatory
         @PersonalData.IsPotentiallyPersonal;
@@ -50,9 +104,11 @@ entity Registrations : cuid, managed
         @PersonalData.IsPotentiallyPersonal;
     consentAt : Timestamp
         @mandatory;
+    sessions : Composition of many RegistrationSessions on sessions.registration = $self;
 }
 
 annotate Registrations with @assert.unique :
 {
-    email : [ email ],
+    // One registration per person per event
+    perEvent : [ email, event ],
 };

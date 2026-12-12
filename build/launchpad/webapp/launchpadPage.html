@@ -71,7 +71,13 @@
                 // Registered handlers run first and are awaited: navigate to the approuter
                 // logout and never resolve, so the sandbox adapter's page reload cannot win.
                 sap.ushell.Container.registerLogout(function() {
-                    window.location.href = "do/logout";
+                    var done = function() {
+                        // End the approuter session (best effort), then the XSUAA/IdP session.
+                        window.location.href = "https://btp-ca-nl.authentication.eu10.hana.ondemand.com/logout.do"
+                            + "?clientid=" + encodeURIComponent("sb-sitnl-dev!t563829")
+                            + "&redirect=" + encodeURIComponent(new URL("logout.html", window.location.href).href);
+                    };
+                    fetch("do/logout", { credentials: "same-origin", redirect: "manual" }).then(done, done);
                     return new Promise(function() {});
                 });
                 sap.ushell.Container.createRenderer("fiori2", true).then(function(oRenderer) {

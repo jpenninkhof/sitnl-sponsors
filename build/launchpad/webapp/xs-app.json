@@ -2,8 +2,7 @@
   "welcomeFile": "/index.html",
   "authenticationMethod": "route",
   "logout": {
-    "logoutEndpoint": "/do/logout",
-    "logoutPage": "/logout.html"
+    "logoutEndpoint": "/do/logout"
   },
   "routes": [
     {

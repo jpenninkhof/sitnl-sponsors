@@ -1,11 +1,11 @@
 {
-  "index.html": 1797077581607,
+  "Component-preload.js": 1797083397749,
+  "Component.js": 1797077547678,
   "manifest.json": 1797077547703,
   "xs-app.json": 1797077547665,
-  "Component.js": 1797077547678,
   "Component-dbg.js": 1797077547678,
-  "Component.js.map": 1797082904059,
-  "Component-preload.js": 1797082904158,
-  "Component-preload.js.map": 1797082904158,
-  "i18n/i18n.properties": 1797077560764
+  "Component.js.map": 1797083397278,
+  "i18n/i18n.properties": 1797077560764,
+  "Component-preload.js.map": 1797083397749,
+  "index.html": 1797077581607
 }

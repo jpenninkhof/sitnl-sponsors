@@ -44,7 +44,7 @@ health or religion (GDPR art. 9). Design rules:
 - After the event: delete the registrations of that event with the toolbar
   action "Delete registrations of an event" (event code, then type `DELETE`).
   Other events are left alone. The privacy text on
-  sitnl.nl/register.html promises this within a month after the event.
+  sitnl.nl/register.html deliberately makes no promise about a deletion term.
 - Handlers log that a registration came in, never its content.
 
 ## Roles

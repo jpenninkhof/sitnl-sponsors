@@ -9,7 +9,10 @@
     },
     {
       "name": "$XSAPPNAME.RegistrationWriter",
-      "description": "Submit visitor registrations (technical, used by sitnl.nl)"
+      "description": "Submit visitor registrations (technical, used by sitnl.nl)",
+      "grant-as-authority-to-apps": [
+        "$XSSERVICENAME(sitnl-registration-uaa)"
+      ]
     }
   ],
   "attributes": [],
@@ -21,8 +24,5 @@
         "$XSAPPNAME.Organizer"
       ]
     }
-  ],
-  "authorities": [
-    "$XSAPPNAME.RegistrationWriter"
   ]
 }

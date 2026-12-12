@@ -42,9 +42,11 @@ health or religion (GDPR art. 9). Design rules:
 - scope/role template `Organizer`, bundled in the role collection
   **sitNL Organizer** (created by the MTA). Assign it in the BTP cockpit
   (Security > Users) to every organiser. Without it the Sponsors app answers 403.
-- scope `RegistrationWriter`, granted as an *authority* to the app's own
-  client, so only client-credentials tokens of the `sitnl-uaa` instance carry
-  it. The MTA creates the service key `sitnl-netlify-key` for Netlify.
+- scope `RegistrationWriter`, granted via `grant-as-authority-to-apps` to the
+  separate instance `sitnl-registration-uaa` only. That instance has the
+  service key `sitnl-netlify-key` for Netlify. Do not put `authorities` on
+  `sitnl-uaa`: it limits the client used for the launchpad's user token
+  exchange, and Organizer then disappears from user tokens (403).
 
 ## Deploy
 

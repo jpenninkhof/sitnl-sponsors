@@ -1,0 +1,8 @@
+{
+  "xsappname": "sitnl-registration",
+  "tenant-mode": "dedicated",
+  "description": "Technical client for sitnl.nl: submits visitor registrations",
+  "authorities": [
+    "$ACCEPT_GRANTED_AUTHORITIES"
+  ]
+}

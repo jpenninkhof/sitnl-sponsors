@@ -210,7 +210,18 @@ resources:
             description: Manage sitNL sponsors and view visitor registrations
             role-template-references:
               - $XSAPPNAME.Organizer
-      # Client credentials for the Netlify Function that submits registrations
+  # Separate technical client for the Netlify Function that submits registrations.
+  # It only receives the RegistrationWriter authority granted by sitnl-uaa; it
+  # must not share a client with the user token exchange of the launchpad.
+  - type: org.cloudfoundry.managed-service
+    name: sitnl-service-registration-uaa
+    parameters:
+      service: xsuaa
+      service-plan: application
+      service-name: sitnl-registration-uaa
+      path: xs-security-registration.json
+      config:
+        xsappname: sitnl-registration-${space}
       service-keys:
         - name: sitnl-netlify-key
   - type: org.cloudfoundry.managed-service

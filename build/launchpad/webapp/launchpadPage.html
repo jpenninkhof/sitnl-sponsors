@@ -14,10 +14,10 @@
                     .then(function(u) {
                         var first = u.firstName || "", last = u.lastName || "";
                         oDeferred.resolve({
-                            id: u.name || u.email || "",
+                            id: u.email || u.name || "",
                             firstName: first || u.name || "",
                             lastName: last,
-                            fullName: (first + " " + last).trim() || u.displayName || u.name || ""
+                            fullName: (first + " " + last).trim() || (u.displayName || "").replace(/\s*\([^)]*\)\s*$/, "") || u.email || ""
                         });
                     })
                     .catch(function() { oDeferred.resolve({}); });
@@ -68,9 +68,12 @@
         <script>
             sap.ui.getCore().attachInit(function() {
                 // The sandbox shell has no real logout: end the approuter session instead.
-                var logoutNow = function() { window.location.href = "do/logout"; };
-                sap.ushell.Container.attachLogoutEvent(logoutNow, true);
-                sap.ushell.Container.logout = logoutNow;
+                // Registered handlers run first and are awaited: navigate to the approuter
+                // logout and never resolve, so the sandbox adapter's page reload cannot win.
+                sap.ushell.Container.registerLogout(function() {
+                    window.location.href = "do/logout";
+                    return new Promise(function() {});
+                });
                 sap.ushell.Container.createRenderer("fiori2", true).then(function(oRenderer) {
                   oRenderer.placeAt('content');
                 });

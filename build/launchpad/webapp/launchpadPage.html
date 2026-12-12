@@ -7,7 +7,23 @@
         <title>sitNL</title>
 
         <script>
+            // Shows the real signed-in user (via the approuter user API) instead of "Default User".
+            window.sitnlSetUser = function(oDeferred) {
+                fetch("user-api/currentUser", { credentials: "same-origin" })
+                    .then(function(r) { return r.ok ? r.json() : {}; })
+                    .then(function(u) {
+                        var first = u.firstName || "", last = u.lastName || "";
+                        oDeferred.resolve({
+                            id: u.name || u.email || "",
+                            firstName: first || u.name || "",
+                            lastName: last,
+                            fullName: (first + " " + last).trim() || u.displayName || u.name || ""
+                        });
+                    })
+                    .catch(function() { oDeferred.resolve({}); });
+            };
             window["sap-ushell-config"] = {
+  "services": { "Container": { "adapter": { "config": { "setUserCallback": "sitnlSetUser" } } } },
   "defaultRenderer": "fiori2",
   "renderers": {
     "fiori2": {
@@ -52,9 +68,9 @@
         <script>
             sap.ui.getCore().attachInit(function() {
                 // The sandbox shell has no real logout: end the approuter session instead.
-                sap.ushell.Container.logout = function() {
-                    window.location.href = "do/logout";
-                };
+                var logoutNow = function() { window.location.href = "do/logout"; };
+                sap.ushell.Container.attachLogoutEvent(logoutNow, true);
+                sap.ushell.Container.logout = logoutNow;
                 sap.ushell.Container.createRenderer("fiori2", true).then(function(oRenderer) {
                   oRenderer.placeAt('content');
                 });

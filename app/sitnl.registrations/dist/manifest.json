@@ -58,8 +58,7 @@
         "sap.m": {},
         "sap.ui.core": {},
         "sap.fe.templates": {},
-        "sap.f": {},
-        "sap.ui.export": { "lazy": true }
+        "sap.f": {}
       }
     },
     "contentDensities": {

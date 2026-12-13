@@ -1,11 +1,11 @@
 sap.ui.define([
     "sap/m/Dialog", "sap/m/Button", "sap/m/Select", "sap/m/Label", "sap/m/MessageBox", "sap/m/MessageToast",
-    "sap/ui/core/Item", "sap/ui/export/Spreadsheet", "sap/ui/model/Filter", "sap/ui/model/Sorter"
-], function (Dialog, Button, Select, Label, MessageBox, MessageToast, Item, Spreadsheet, Filter, Sorter) {
+    "sap/ui/core/Item", "sitnl/registrations/ext/Workbook", "sap/ui/model/Filter", "sap/ui/model/Sorter"
+], function (Dialog, Button, Select, Label, MessageBox, MessageToast, Item, Workbook, Filter, Sorter) {
     "use strict";
 
-    // "Download participants (Excel)": the visitor picks an event, the server returns the CSV
-    // text and it is saved as a file here (an action cannot return a file to this app).
+    // "Download participants (Excel)": the organiser picks an event, the server returns the
+    // table and it is saved as an Excel file here (an action cannot return a file to this app).
     function download(model, code, busy) {
         var action = model.bindContext("/exportRegistrations(...)");
         action.setParameter("event", code);
@@ -16,20 +16,9 @@ sap.ui.define([
                 MessageToast.show("There are no registrations for this event.");
                 return;
             }
-            var data = table.rows.map(function (row) {
-                var o = {};
-                row.forEach(function (v, n) { o["c" + n] = v; });
-                return o;
+            return Workbook.build(table.title, table.head, table.rows).then(function (blob) {
+                Workbook.save(blob, result.filename);
             });
-            var columns = table.head.map(function (label, n) {
-                return { label: label, property: "c" + n, type: "String" };
-            });
-            var sheet = new Spreadsheet({
-                workbook: { columns: columns, context: { sheetName: "Participants" } },
-                dataSource: data,
-                fileName: result.filename
-            });
-            return sheet.build().finally(function () { sheet.destroy(); });
         });
     }
 

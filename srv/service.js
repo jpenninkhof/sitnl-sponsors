@@ -127,13 +127,13 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             const byReg = new Map();
             for (const a of answers) (byReg.get(a.registration_ID) || byReg.set(a.registration_ID, {}).get(a.registration_ID))[a.code] = a.value;
 
-            const head = ['Registered on', 'Name', 'Email', ...columns.values()];
+            const head = ['Name', 'Email', ...columns.values(), 'Registered on'];
             const rows = regs.map((r) => {
                 const a = byReg.get(r.ID) || {};
-                return [r.createdAt, r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? '')].map((v) => (v == null ? '' : String(v)));
+                return [r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? ''), r.createdAt].map((v) => (v == null ? '' : String(v)));
             });
             cds.log('registrations').info(`Registrations exported for ${req.data.event} (${regs.length})`);
-            return { filename: `registrations-${req.data.event}.xlsx`, table: JSON.stringify({ head, rows }) };
+            return { filename: `registrations-${req.data.event}.xlsx`, table: JSON.stringify({ title: ev.title, head, rows }) };
         });
 
         return super.init();

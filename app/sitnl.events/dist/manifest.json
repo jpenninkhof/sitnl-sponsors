@@ -189,6 +189,15 @@
       "type": "XML",
       "async": true,
       "id": "appRootView"
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController": {
+            "controllerName": "sitnl.events.ext.controller.ObjectPageExt"
+          }
+        }
+      }
     }
   },
   "sap.fiori": {

@@ -25,7 +25,7 @@ annotate service.Events with @(
     ],
     UI.Facets : [
         { $Type : 'UI.ReferenceFacet', ID : 'General', Label : 'General', Target : '@UI.FieldGroup#General' },
-        { $Type : 'UI.ReferenceFacet', ID : 'Questions', Label : 'Questions on the form', Target : 'questions/@UI.LineItem' },
+        { $Type : 'UI.ReferenceFacet', ID : 'Questions', Label : 'Questions on the form', Target : 'questions/@UI.PresentationVariant' },
     ],
     UI.FieldGroup #General : { Data : [
         { Value : title },

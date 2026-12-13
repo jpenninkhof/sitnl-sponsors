@@ -13,7 +13,7 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 | Service | Path | Who | What |
 |---|---|---|---|
-| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors (master data, each connected to the events it is listed on) and Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations` (returns the CSV as text; the Registrations app saves it as a file), `purgeRegistrations(event, confirmation)` |
+| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors (master data, each connected to the events it is listed on) and Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations` (returns the table as JSON; the Registrations app builds the Excel file), `purgeRegistrations(event, confirmation)` |
 | `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (sponsors connected to an open event; `?event=<code>` for one event; read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/questions` (open events only, no personal data). Used by the Netlify function `/api/events` |
 | `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code) and `answers` (`[{question: code, value}]`), write-only |
 
@@ -49,9 +49,9 @@ sitnl.nl while `open` is set.
   to unknown or hidden questions are dropped.
 - One registration per email address per event. The same address can register
   for several events and for later editions.
-- **Download participants (CSV)** in the Registrations app: all registrations
-  of one event, one row per visitor, one column per question (`;`-separated,
-  opens in Excel). Needs `@sap/cds` 8.9 or later (media from actions).
+- **Download participants (Excel)** in the Registrations app: all registrations
+  of one event as an Excel file, one row per visitor, one column per question.
+  The server returns the table as JSON and the app builds the file (`sap.ui.export`).
 
 ### Registrations and GDPR
 

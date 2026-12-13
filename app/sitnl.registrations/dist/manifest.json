@@ -58,7 +58,8 @@
         "sap.m": {},
         "sap.ui.core": {},
         "sap.fe.templates": {},
-        "sap.f": {}
+        "sap.f": {},
+        "sap.ui.export": { "lazy": true }
       }
     },
     "contentDensities": {
@@ -143,7 +144,7 @@
                       "press": "sitnl.registrations.ext.Export.onExport",
                       "visible": true,
                       "enabled": true,
-                      "text": "Download participants (CSV)"
+                      "text": "Download participants (Excel)"
                     }
                   }
                 }

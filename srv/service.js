@@ -3,13 +3,6 @@ const cds = require('@sap/cds');
 const STANDARD_QUESTIONS = require('./lib/standard-questions');
 const { slug, unique } = require('./lib/slug');
 
-// Excel: cells starting with these characters would run as a formula
-const csvCell = (v) => {
-    let t = v == null ? '' : String(v);
-    if (/^[=+\-@\t\r]/.test(t)) t = `'${t}`;
-    return /[;"\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
-};
-
 module.exports = class sitnlSrv extends cds.ApplicationService {
     init() {
         this.on('purgeRegistrations', async (req) => {
@@ -135,13 +128,12 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             for (const a of answers) (byReg.get(a.registration_ID) || byReg.set(a.registration_ID, {}).get(a.registration_ID))[a.code] = a.value;
 
             const head = ['Registered on', 'Name', 'Email', ...columns.values()];
-            const lines = [head.map(csvCell).join(';')];
-            for (const r of regs) {
+            const rows = regs.map((r) => {
                 const a = byReg.get(r.ID) || {};
-                lines.push([r.createdAt, r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? '')].map(csvCell).join(';'));
-            }
+                return [r.createdAt, r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? '')].map((v) => (v == null ? '' : String(v)));
+            });
             cds.log('registrations').info(`Registrations exported for ${req.data.event} (${regs.length})`);
-            return { filename: `registrations-${req.data.event}.csv`, content: lines.join('\r\n') + '\r\n' };
+            return { filename: `registrations-${req.data.event}.xlsx`, table: JSON.stringify({ head, rows }) };
         });
 
         return super.init();

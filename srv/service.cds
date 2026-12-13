@@ -72,12 +72,13 @@ service sitnlSrv
     ) returns Integer;
 
     /**
-     * All registrations of one event as CSV text (opens in Excel): one row per
-     * visitor, one column per question. The Registrations app saves it as a file.
+     * All registrations of one event as a table (JSON text with the column
+     * headings and the rows): one row per visitor, one column per question. The
+     * Registrations app turns it into an Excel file.
      */
     action exportRegistrations(
         event : String(40) @title : 'Event'
-    ) returns { filename : String; content : LargeString; };
+    ) returns { filename : String; table : LargeString; };
 
     /**
      * Deletes the registrations of one event, e.g. after the event. Requires

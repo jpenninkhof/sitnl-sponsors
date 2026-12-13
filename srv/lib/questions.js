@@ -21,7 +21,7 @@ function isVisible(q, answers) {
 
 /**
  * Checks the raw answers against the questions of an event.
- * Returns { error } or { answers: [{ question, code, label, sensitive, value }] }.
+ * Returns { error } or { answers: [{ question, code, label, value }] }.
  * Unknown questions are ignored; answers to hidden questions are dropped.
  */
 function check(questions, raw) {
@@ -47,7 +47,7 @@ function check(questions, raw) {
         if (q.required && missing) return { error: `Please answer: ${q.label}` };
         accepted[q.code] = value;
         // An unanswered optional question is not stored; yes/no always is.
-        if (value) result.push({ question: q.ID, code: q.code, label: q.label, sensitive: !!q.sensitive, value: value.split('\n').join('; ') });
+        if (value) result.push({ question: q.ID, code: q.code, label: q.label, value: value.split('\n').join('; ') });
     }
     return { answers: result };
 }

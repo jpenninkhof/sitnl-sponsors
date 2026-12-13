@@ -113,7 +113,7 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             const have = new Set((await SELECT.from(Questions).columns('code').where({ event_ID: to.ID })).map((q) => q.code));
             const rows = source.filter((q) => !have.has(q.code)).map((q) => ({
                 event_ID: to.ID, position: q.position, code: q.code, label: q.label, help: q.help || null,
-                type: q.type, options: q.options || null, required: !!q.required, sensitive: !!q.sensitive,
+                type: q.type, options: q.options || null, required: !!q.required,
                 showIfCode: q.showIfCode || null, showIfValue: q.showIfValue || null
             }));
             if (rows.length) await INSERT.into(Questions).entries(rows);
@@ -130,8 +130,8 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             const answers = ids.length ? await SELECT.from(Answers).where({ registration_ID: { in: ids } }) : [];
 
             // One column per question, also for questions that were removed later
-            const columns = new Map(questions.map((q) => [q.code, q.label + (q.sensitive ? ' (sensitive)' : '')]));
-            for (const a of answers) if (!columns.has(a.code)) columns.set(a.code, a.label + (a.sensitive ? ' (sensitive)' : ''));
+            const columns = new Map(questions.map((q) => [q.code, q.label]));
+            for (const a of answers) if (!columns.has(a.code)) columns.set(a.code, a.label);
             const byReg = new Map();
             for (const a of answers) (byReg.get(a.registration_ID) || byReg.set(a.registration_ID, {}).get(a.registration_ID))[a.code] = a.value;
 

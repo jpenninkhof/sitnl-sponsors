@@ -35,8 +35,7 @@ sitnl.nl while `open` is set.
   is only open for the two choice types (at least two options); type them
   in one field, **separated by a semicolon** (`Lunch (12:00); Dinner (17:30)`).
   Change the order with the up/down buttons in the table; new questions go to
-  the end. Per question: required (yes/no: must be ticked), sensitive (shows a
-  notice; e.g. dietary requirements, GDPR art. 9) and an optional condition
+  the end. Per question: required (yes/no: must be ticked) and an optional condition
   "only ask if question X has the answer Y" (answer empty: any answer except
   no). A question can only depend on an earlier one that is already saved.
   The question code (used in the export) is generated from the text when the

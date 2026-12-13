@@ -69,7 +69,6 @@ annotate service.Answers with @(
     UI.LineItem : [
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : value },
-        { $Type : 'UI.DataField', Value : sensitive },
     ],
 );
 annotate service.Answers with {
@@ -79,7 +78,6 @@ annotate service.Answers with {
     code         @UI.Hidden;
     label        @title : 'Question';
     value        @title : 'Answer' @UI.MultiLineText;
-    sensitive    @title : 'Sensitive';
 };
 
 annotate service.exportRegistrations with (

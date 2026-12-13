@@ -53,7 +53,7 @@ module.exports = class RegistrationService extends cds.ApplicationService {
                     name,
                     email,
                     consentAt: new Date().toISOString(),
-                    answers: checked.answers.map((a) => ({ question_ID: a.question, code: a.code, label: a.label, sensitive: a.sensitive, value: a.value }))
+                    answers: checked.answers.map((a) => ({ question_ID: a.question, code: a.code, label: a.label, value: a.value }))
                 });
             } catch (err) {
                 // Unique constraint hit by a parallel submit: treat as duplicate.

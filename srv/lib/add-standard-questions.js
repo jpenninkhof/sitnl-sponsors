@@ -17,7 +17,7 @@ const STANDARD = require('./standard-questions');
     const have = new Set((await SELECT.from(Questions).columns('code').where({ event_ID: ev.ID })).map((q) => q.code));
     const rows = STANDARD.filter((q) => !have.has(q.code)).map((q) => ({
         event_ID: ev.ID, position: q.position, code: q.code, label: q.label, help: q.help || null, type: q.type,
-        options: q.options || null, required: !!q.required, sensitive: !!q.sensitive,
+        options: q.options || null, required: !!q.required,
         showIfCode: q.showIfCode || null, showIfValue: q.showIfValue || null
     }));
     if (rows.length) await INSERT.into(Questions).entries(rows);

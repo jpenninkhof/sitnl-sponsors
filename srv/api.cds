@@ -44,7 +44,7 @@ service sitnlApi
         projection on my.Questions
         {
             ID, event.ID as event_ID, position, code, label, help, type, options,
-            required, sensitive, showIfCode, showIfValue
+            required, showIfCode, showIfValue
         }
         where event.open = true;
 }

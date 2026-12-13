@@ -84,8 +84,6 @@ entity Questions : cuid
     options : String(1000);
     // For yes/no this means: must be ticked
     required : Boolean default false;
-    // May reveal health or religion (GDPR art. 9), shown with a notice on the form
-    sensitive : Boolean default false;
     // Only ask when the answer to this question matches. Value empty: any
     // answer other than empty or no. Value set: that answer (or option).
     showIfCode : String(40);
@@ -108,7 +106,6 @@ entity Answers : cuid
     question : Association to Questions;
     code : String(40);
     label : String(200);
-    sensitive : Boolean default false;
     // Several choices are separated by a semicolon
     value : String(2000)
         @PersonalData.IsPotentiallyPersonal;

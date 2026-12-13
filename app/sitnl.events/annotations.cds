@@ -50,24 +50,17 @@ annotate service.Questions with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        { $Type : 'UI.DataFieldForAnnotation', Target : '@UI.FieldGroup#Move', Label : 'Order' },
+        // Arrow buttons: two narrow columns right next to each other
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', Inline : true, IconUrl : 'sap-icon://navigation-up-arrow', ![@HTML5.CssDefaults] : { width : '3.5rem' } },
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', Inline : true, IconUrl : 'sap-icon://navigation-down-arrow', ![@HTML5.CssDefaults] : { width : '4rem' } },
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : type },
         { $Type : 'UI.DataField', Value : options },
         { $Type : 'UI.DataField', Value : required },
-        { $Type : 'UI.DataField', Value : sensitive },
         { $Type : 'UI.DataField', Value : help },
         { $Type : 'UI.DataField', Value : showIfCode },
         { $Type : 'UI.DataField', Value : showIfValue },
     ],
-);
-
-annotate service.Questions with @(
-    // Both buttons in one column
-    UI.FieldGroup #Move : { Data : [
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', IconUrl : 'sap-icon://navigation-up-arrow' },
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', IconUrl : 'sap-icon://navigation-down-arrow' },
-    ] },
 );
 
 annotate service.Questions with {
@@ -96,8 +89,6 @@ annotate service.Questions with {
                 ] } };
     required    @title : 'Required'
                 @Common.QuickInfo : 'For yes/no: must be ticked';
-    sensitive   @title : 'Sensitive'
-                @Common.QuickInfo : 'Can reveal health or religion. The form shows a notice.';
     showIfCode  @title : 'Only ask if question'
                 @Common.QuickInfo : 'Pick an earlier question (saved before). Leave empty to always ask.'
                 @Common.ValueList : {

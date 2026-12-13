@@ -1,5 +1,4 @@
 const cds = require('@sap/cds');
-const { Readable } = require('stream');
 
 const STANDARD_QUESTIONS = require('./lib/standard-questions');
 const { slug, unique } = require('./lib/slug');
@@ -142,7 +141,7 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
                 lines.push([r.createdAt, r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? '')].map(csvCell).join(';'));
             }
             cds.log('registrations').info(`Registrations exported for ${req.data.event} (${regs.length})`);
-            return Readable.from(Buffer.from('\ufeff' + lines.join('\r\n') + '\r\n', 'utf8'));
+            return { filename: `registrations-${req.data.event}.csv`, content: lines.join('\r\n') + '\r\n' };
         });
 
         return super.init();

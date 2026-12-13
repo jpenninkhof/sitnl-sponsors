@@ -154,6 +154,12 @@
               "editableHeaderContent": false,
               "contextPath": "/Events",
               "controlConfiguration": {
+                "sponsors/@com.sap.vocabularies.UI.v1.LineItem#sponsors": {
+                  "tableSettings": {
+                    "creationMode": { "name": "Inline", "createAtEnd": true },
+                    "type": "ResponsiveTable"
+                  }
+                },
                 "questions/@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
                     "creationMode": {

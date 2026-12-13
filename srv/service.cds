@@ -11,14 +11,26 @@ service sitnlSrv
 {
     @odata.draft.enabled
     entity Sponsors as
-        projection on my.Sponsors;
+        projection on my.Sponsors
+        {
+            *,
+            events : redirected to EventSponsors
+        };
 
     entity EventSponsors as
         projection on my.EventSponsors;
 
+    // The same links as EventSponsors, seen from the event (a draft child can have only one parent)
+    entity SponsorLinks as
+        projection on my.EventSponsors;
+
     @odata.draft.enabled
     entity Events as
-        projection on my.Events;
+        projection on my.Events
+        {
+            *,
+            sponsors : redirected to SponsorLinks
+        };
 
     entity Questions as
         projection on my.Questions
@@ -49,11 +61,6 @@ service sitnlSrv
     entity Answers as
         projection on my.Answers;
 
-    @Core.MediaType : 'text/csv'
-    @Core.ContentDisposition.Filename : 'registrations.csv'
-    @Core.ContentDisposition.Type : 'attachment'
-    type csv : LargeBinary;
-
     /**
      * Adds questions to an event, copied from another event. Leave the source
      * empty to add the standard set (lunch, dinner, dietary requirements, story, questions).
@@ -65,12 +72,12 @@ service sitnlSrv
     ) returns Integer;
 
     /**
-     * All registrations of one event as CSV (opens in Excel): one row per
-     * visitor, one column per question.
+     * All registrations of one event as CSV text (opens in Excel): one row per
+     * visitor, one column per question. The Registrations app saves it as a file.
      */
     action exportRegistrations(
         event : String(40) @title : 'Event'
-    ) returns csv;
+    ) returns { filename : String; content : LargeString; };
 
     /**
      * Deletes the registrations of one event, e.g. after the event. Requires

@@ -137,6 +137,14 @@
                     "enableExport": true,
                     "selectionMode": "Multi",
                     "condensedTableLayout": true
+                  },
+                  "actions": {
+                    "ExportCsv": {
+                      "press": "sitnl.registrations.ext.Export.onExport",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Download participants (CSV)"
+                    }
                   }
                 }
               },

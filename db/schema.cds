@@ -47,6 +47,7 @@ entity Events : cuid
     eventDate : Date;
     open : Boolean default false;
     questions : Composition of many Questions on questions.event = $self;
+    sponsors : Composition of many EventSponsors on sponsors.event = $self;
 }
 
 annotate Events with @assert.unique :

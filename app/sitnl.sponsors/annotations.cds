@@ -159,6 +159,30 @@ annotate service.EventSponsors with @(
         { $Type : 'UI.DataField', Value : event_ID },
     ],
 );
+// The same links, seen from an event (Events app)
+annotate service.SponsorLinks with @(
+    UI.LineItem #sponsors : [
+        { $Type : 'UI.DataField', Value : sponsor_ID },
+    ],
+);
+annotate service.SponsorLinks with {
+    sponsor @title : 'Sponsor'
+        @Common.Text : { $value : sponsor.name, ![@UI.TextArrangement] : #TextOnly }
+        @Common.ValueListWithFixedValues : true
+        @Common.ValueList : {
+            CollectionPath : 'Sponsors',
+            Parameters     : [
+                { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : sponsor_ID, ValueListProperty : 'ID' },
+                { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'name' },
+                { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'sponsortype' },
+            ],
+        };
+};
+annotate service.SponsorLinks with {
+    ID    @UI.Hidden;
+    event @UI.Hidden;
+};
+
 annotate service.EventSponsors with {
     ID    @UI.Hidden;
     event @title : 'Event'

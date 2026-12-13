@@ -22,11 +22,6 @@ annotate service.Registrations with @(
             Action : 'sitnlSrv.EntityContainer/purgeRegistrations',
             Label  : 'Delete registrations of an event',
         },
-        {
-            $Type  : 'UI.DataFieldForAction',
-            Action : 'sitnlSrv.EntityContainer/exportRegistrations',
-            Label  : 'Download participants (CSV)',
-        },
     ],
     UI.Facets : [
         { $Type : 'UI.ReferenceFacet', ID : 'Visitor', Label : 'Visitor', Target : '@UI.FieldGroup#Visitor' },

@@ -13,7 +13,7 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 | Service | Path | Who | What |
 |---|---|---|---|
-| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors (master data, each connected to the events it is listed on) and Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
+| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors (master data, each connected to the events it is listed on) and Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations` (returns the CSV as text; the Registrations app saves it as a file), `purgeRegistrations(event, confirmation)` |
 | `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (sponsors connected to an open event; `?event=<code>` for one event; read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/questions` (open events only, no personal data). Used by the Netlify function `/api/events` |
 | `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code) and `answers` (`[{question: code, value}]`), write-only |
 

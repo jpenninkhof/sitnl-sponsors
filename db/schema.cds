@@ -80,6 +80,8 @@ entity Questions : cuid
     help : String(500);
     type : QuestionType default 'text'
         @mandatory;
+    // Readable name of the type for the screens; the code itself stays internal
+    typeInfo : Association to QuestionTypes on typeInfo.code = type;
     // choice / multichoice: the options, separated by a semicolon
     options : String(1000);
     // For yes/no this means: must be ticked

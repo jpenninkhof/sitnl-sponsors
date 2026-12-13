@@ -1,31 +1,59 @@
-sap.ui.define(["sap/ui/core/mvc/ControllerExtension"], function (ControllerExtension) {
+sap.ui.define(["sap/ui/core/mvc/ControllerExtension", "sap/m/MessageToast"], function (ControllerExtension, MessageToast) {
     "use strict";
 
     // Shows the "Order" column (the arrows) only while the event is being edited.
     // If anything goes wrong the column just stays as it is.
+    // Calls the bound action moveUp / moveDown on the question of this row, then
+    // reloads the list so the new order shows.
+    function move(action, oEvent) {
+        var oContext = oEvent.getSource().getBindingContext();
+        if (!oContext) {
+            return;
+        }
+        var oListBinding = oContext.getBinding();
+        return oContext.getModel()
+            .bindContext("sitnlSrv." + action + "(...)", oContext)
+            .execute("$auto")
+            .then(function () {
+                oListBinding.refresh();
+            })
+            .catch(function (oError) {
+                MessageToast.show((oError && oError.message) || "Could not move the question");
+            });
+    }
+
     return ControllerExtension.extend("sitnl.events.ext.controller.ObjectPageExt", {
+        onMoveUp: function (oEvent) {
+            return move("moveUp", oEvent);
+        },
+        onMoveDown: function (oEvent) {
+            return move("moveDown", oEvent);
+        },
         override: {
             onAfterRendering: function () {
                 try {
                     var oView = this.base.getView();
                     var oUi = oView.getModel("ui");
-                    if (!oUi) {
+                    if (!oUi || this._sitnlTimer) {
                         return;
                     }
-                    var update = function () {
+                    // The table is created after the page and can be rebuilt (edit, save,
+                    // discard), so keep the column in step with the edit state.
+                    this._sitnlTimer = setInterval(function () {
+                        if (!oView.getDomRef()) {
+                            return;
+                        }
                         var bEditable = !!oUi.getProperty("/isEditable");
+                        // the real table column (sap.m.Column) with the header "Order"
                         oView.findAggregatedObjects(true, function (o) {
-                            return o.isA("sap.ui.mdc.table.Column") && o.getHeader() === "Order";
+                            var oHeader = o.isA("sap.m.Column") && o.getHeader();
+                            return !!oHeader && oHeader.getText && oHeader.getText() === "Order";
                         }).forEach(function (oColumn) {
-                            oColumn.setVisible(bEditable);
+                            if (oColumn.getVisible() !== bEditable) {
+                                oColumn.setVisible(bEditable);
+                            }
                         });
-                    };
-                    if (!this._sitnlBinding) {
-                        this._sitnlBinding = oUi.bindProperty("/isEditable");
-                        this._sitnlBinding.attachChange(update);
-                    }
-                    update();
-                    setTimeout(update, 300); // the table may be created after the page
+                    }, 250);
                 } catch (e) {
                     // cosmetic only
                 }

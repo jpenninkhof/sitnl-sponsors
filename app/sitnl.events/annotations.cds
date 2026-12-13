@@ -69,12 +69,12 @@ annotate service.Questions with {
     label       @title : 'Question';
     help        @title : 'Help text';
     type        @title : 'Type'
+                @Common.Text : { $value : typeInfo.name, ![@UI.TextArrangement] : #TextOnly }
                 @Common.ValueListWithFixedValues : true
                 @Common.ValueList : {
                     CollectionPath : 'QuestionTypes',
                     Parameters     : [
                         { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : type, ValueListProperty : 'code' },
-                        { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'name' },
                         { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'description' },
                     ],
                 };
@@ -122,4 +122,11 @@ annotate service.copyQuestions with (
 annotate service.Events with @Common.SideEffects #title : {
     SourceProperties : [ title ],
     TargetProperties : [ 'code' ],
+};
+
+// In the drop-down and in the field: show the name, keep the code internal
+annotate service.QuestionTypes with {
+    code        @title : 'Type' @Common.Text : { $value : name, ![@UI.TextArrangement] : #TextOnly };
+    name        @title : 'Type';
+    description @title : 'Description';
 };

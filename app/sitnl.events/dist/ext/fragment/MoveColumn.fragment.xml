@@ -2,8 +2,8 @@
     <!-- Both arrows in one cell. Only while editing: moving changes the draft. -->
     <HBox visible="{ui>/isEditable}" renderType="Bare">
         <Button icon="sap-icon://navigation-up-arrow" type="Transparent" tooltip="Move up"
-                press=".extension.sitnl.events.ext.controller.MoveColumn.onMoveUp" />
+                press=".extension.sitnl.events.ext.controller.ObjectPageExt.onMoveUp" />
         <Button icon="sap-icon://navigation-down-arrow" type="Transparent" tooltip="Move down"
-                press=".extension.sitnl.events.ext.controller.MoveColumn.onMoveDown" />
+                press=".extension.sitnl.events.ext.controller.ObjectPageExt.onMoveDown" />
     </HBox>
 </core:FragmentDefinition>

@@ -1,11 +1,15 @@
 {
-  "i18n/i18n.properties": 1797098843789,
+  "Component.js.map": 1797161093757,
+  "ext/controller/MoveColumn.js": 1797161034406,
   "xs-app.json": 1797077547000,
-  "manifest.json": 1797159519136,
+  "manifest.json": 1797161029165,
   "Component.js": 1797098843785,
   "Component-dbg.js": 1797098843785,
-  "Component.js.map": 1797160698646,
-  "Component-preload.js": 1797160698725,
-  "Component-preload.js.map": 1797160698725,
+  "i18n/i18n.properties": 1797098843789,
+  "ext/controller/MoveColumn-dbg.js": 1797161034406,
+  "ext/controller/MoveColumn.js.map": 1797161093759,
+  "Component-preload.js": 1797161093847,
+  "Component-preload.js.map": 1797161093847,
+  "ext/fragment/MoveColumn.fragment.xml": 1797161029104,
   "index.html": 1797098862883
 }

@@ -161,6 +161,19 @@
                       "createAtEnd": true
                     },
                     "type": "ResponsiveTable"
+                  },
+                  "columns": {
+                    "MoveColumn": {
+                      "header": "Order",
+                      "width": "6rem",
+                      "horizontalAlign": "Center",
+                      "availability": "Default",
+                      "template": "sitnl.events.ext.fragment.MoveColumn",
+                      "position": {
+                        "placement": "Before",
+                        "anchor": "DataField::label"
+                      }
+                    }
                   }
                 }
               }

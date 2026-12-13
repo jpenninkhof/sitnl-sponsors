@@ -50,9 +50,7 @@ annotate service.Questions with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        // Arrow buttons: two narrow columns right next to each other
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', Inline : true, IconUrl : 'sap-icon://navigation-up-arrow', ![@HTML5.CssDefaults] : { width : '3.5rem' } },
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', Inline : true, IconUrl : 'sap-icon://navigation-down-arrow', ![@HTML5.CssDefaults] : { width : '4rem' } },
+        // The order arrows are a custom column, see webapp/ext (manifest.json)
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : type },
         { $Type : 'UI.DataField', Value : options },

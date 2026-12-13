@@ -1,0 +1,2 @@
+sap.ui.define(["sap/m/MessageToast"],function(e){"use strict";function n(n,t){var o=t.getSource().getBindingContext();if(!o){return}var u=o.getBinding();return o.getModel().bindContext("sitnlSrv."+n+"(...)",o).execute("$auto").then(function(){u.refresh()}).catch(function(n){e.show(n&&n.message||"Could not move the question")})}return{onMoveUp:function(e){return n("moveUp",e)},onMoveDown:function(e){return n("moveDown",e)}}});
+//# sourceMappingURL=MoveColumn.js.map

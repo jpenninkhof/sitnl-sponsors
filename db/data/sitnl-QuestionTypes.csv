@@ -2,5 +2,5 @@ code;name;description
 text;Short text;One line of text
 longtext;Long text;Several lines of text
 yesno;Yes / no;A checkbox, the answer is yes or no
-choice;Choose one;Pick one of the options
-multichoice;Choose several;Pick any of the options
+choice;Single choice;The visitor picks exactly one option (radio buttons)
+multichoice;Multiple choice;The visitor can pick several options (checkboxes)

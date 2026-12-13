@@ -38,7 +38,7 @@ annotate service.Events with @(
 annotate service.Events with {
     ID        @UI.Hidden;
     title     @title : 'Title';
-    code      @title : 'Code' @Common.FieldControl : #ReadOnly @Common.QuickInfo : 'Generated from the title when you save. It is the part after ?event= in the registration link.';
+    code      @title : 'Code' @Common.QuickInfo : 'Proposed from the title, you can change it. It is the part after ?event= in the registration link, so do not change it after you shared the link.';
     eventDate @title : 'Date';
     open      @title : 'Registration open';
 };
@@ -50,8 +50,7 @@ annotate service.Questions with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', Inline : true, IconUrl : 'sap-icon://navigation-up-arrow' },
-        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', Inline : true, IconUrl : 'sap-icon://navigation-down-arrow' },
+        { $Type : 'UI.DataFieldForAnnotation', Target : '@UI.FieldGroup#Move', Label : 'Order' },
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : type },
         { $Type : 'UI.DataField', Value : options },
@@ -61,6 +60,14 @@ annotate service.Questions with @(
         { $Type : 'UI.DataField', Value : showIfCode },
         { $Type : 'UI.DataField', Value : showIfValue },
     ],
+);
+
+annotate service.Questions with @(
+    // Both buttons in one column
+    UI.FieldGroup #Move : { Data : [
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', IconUrl : 'sap-icon://navigation-up-arrow' },
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', IconUrl : 'sap-icon://navigation-down-arrow' },
+    ] },
 );
 
 annotate service.Questions with {
@@ -81,7 +88,12 @@ annotate service.Questions with {
                     ],
                 };
     options     @title : 'Options (separate with ;)'
-                @Common.QuickInfo : 'Only for "Choose one" and "Choose several". Separate the options with a semicolon, for example: Lunch (12:00); Dinner (17:30)';
+                @Common.QuickInfo : 'Only for single choice (pick one) and multiple choice (pick several). Separate the options with a semicolon, for example: Lunch (12:00); Dinner (17:30)'
+                // Only open for the two choice types
+                @Common.FieldControl : { $edmJson : { $If : [
+                    { $Or : [ { $Eq : [ { $Path : 'type' }, 'choice' ] }, { $Eq : [ { $Path : 'type' }, 'multichoice' ] } ] },
+                    7, 1
+                ] } };
     required    @title : 'Required'
                 @Common.QuickInfo : 'For yes/no: must be ticked';
     sensitive   @title : 'Sensitive'
@@ -116,3 +128,9 @@ annotate service.copyQuestions with (
         ],
     }
 );
+
+// Proposing the code: refresh it when the title changes
+annotate service.Events with @Common.SideEffects #title : {
+    SourceProperties : [ title ],
+    TargetProperties : [ 'code' ],
+};

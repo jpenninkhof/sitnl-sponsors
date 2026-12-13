@@ -157,7 +157,8 @@
                 "questions/@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
                     "creationMode": {
-                      "name": "InlineCreationRows"
+                      "name": "Inline",
+                      "createAtEnd": true
                     },
                     "type": "ResponsiveTable"
                   }

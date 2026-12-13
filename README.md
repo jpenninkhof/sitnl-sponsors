@@ -21,17 +21,19 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 Registrations are per **event**: a sitNL edition or a codejam. Organisers
 manage them in the **Events** tile: title, date and whether registration is
-`open`. The event **code** (`sitnl-2027`) is generated from the title when the
-event is saved first; it is the part after `?event=` in the link
-`https://sitnl.nl/register.html?event=<code>`. An event only appears on
+`open`. The event **code** (`sitnl-2027`) is proposed from the title while you
+type it and can be changed; it is the part after `?event=` in the link
+`https://sitnl.nl/register.html?event=<code>`. Once the event is saved the code
+is no longer changed automatically (links use it). An event only appears on
 sitnl.nl while `open` is set.
 
 - **Codejams** are events of their own: several codejams on the same day are
   several events, each with its own questions and its own list of participants.
 - **Questions**: the form is built from the questions of the event, nothing is
   fixed. Pick the type from a drop-down: short text, long text, yes/no,
-  choose one, choose several. For the two choice types type the options in
-  one field, **separated by a semicolon** (`Lunch (12:00); Dinner (17:30)`).
+  single choice (pick one), multiple choice (pick several). The options field
+  is only open for the two choice types (at least two options); type them
+  in one field, **separated by a semicolon** (`Lunch (12:00); Dinner (17:30)`).
   Change the order with the up/down buttons in the table; new questions go to
   the end. Per question: required (yes/no: must be ticked), sensitive (shows a
   notice; e.g. dietary requirements, GDPR art. 9) and an optional condition

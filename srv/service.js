@@ -30,9 +30,41 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
 
         // Codes are generated: the event code from the title, a question code from
         // the question text. They stay fixed once set.
+        // While a new event is drafted, propose the code from the title (as long as
+        // the code is empty or still the proposal for the previous title). The
+        // organizer can overwrite it. A code of an event that is already saved is
+        // never changed automatically: links on sitnl.nl use it.
+        this.before(['PATCH', 'UPDATE'], Events.drafts, async (req) => {
+            if (req.data.title === undefined) return;
+            const key = req.params.at(-1);
+            const ID = typeof key === 'object' ? key.ID : key;
+            const cur = await SELECT.one.from(Events.drafts).columns('title', 'code', 'HasActiveEntity').where({ ID });
+            if (!cur || cur.HasActiveEntity) return;
+            const old = slug(cur.title);
+            const auto = !cur.code || (old && new RegExp(`^${old}(-\\d+)?$`).test(cur.code));
+            const next = slug(req.data.title);
+            if (!auto || !next) return;
+            const others = await SELECT.from(cds.entities('sitnl').Events).columns('code').where({ ID: { '!=': ID } });
+            req.data.code = unique(next, new Set(others.map((e) => e.code)));
+        });
+
         this.before(['CREATE', 'UPDATE'], Events, async (req) => {
             const db = cds.entities('sitnl');
             const d = req.data;
+            if (d.code) {
+                d.code = slug(d.code);
+                if (!d.code) return req.error(400, 'The event code can only contain letters, numbers and dashes.');
+                const clash = await SELECT.one.from(db.Events).columns('ID').where({ code: d.code, ID: { '!=': d.ID } });
+                if (clash) return req.error(400, `The code "${d.code}" is already used by another event.`);
+            }
+            for (const q of d.questions || []) {
+                if (q.type === 'choice' || q.type === 'multichoice') {
+                    const options = String(q.options || '').split(';').map((o) => o.trim()).filter(Boolean);
+                    if (options.length < 2) return req.error(400, `Add at least two options (separated by ;) to the question "${q.label}".`);
+                } else if (q.options) {
+                    q.options = null; // options only make sense for the choice types
+                }
+            }
             const current = await SELECT.one.from(db.Events).columns('code').where({ ID: d.ID });
             if (!(d.code || current?.code) && d.title) {
                 const others = await SELECT.from(db.Events).columns('code').where({ ID: { '!=': d.ID } });

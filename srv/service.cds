@@ -17,9 +17,6 @@ service sitnlSrv
     entity Events as
         projection on my.Events;
 
-    entity Sessions as
-        projection on my.Sessions;
-
     entity Questions as
         projection on my.Questions
         actions {
@@ -45,9 +42,6 @@ service sitnlSrv
     entity Registrations as
         projection on my.Registrations;
 
-    entity RegistrationSessions as
-        projection on my.RegistrationSessions;
-
     @readonly
     entity Answers as
         projection on my.Answers;
@@ -69,7 +63,7 @@ service sitnlSrv
 
     /**
      * All registrations of one event as CSV (opens in Excel): one row per
-     * visitor, one column per question, plus the chosen sessions.
+     * visitor, one column per question.
      */
     action exportRegistrations(
         event : String(40) @title : 'Event'

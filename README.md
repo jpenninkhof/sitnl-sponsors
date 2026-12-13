@@ -13,11 +13,11 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 | Service | Path | Who | What |
 |---|---|---|---|
-| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors, Events with Sessions and Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
-| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (active only, read by the sitnl.nl build `agenda/main.go`); `GET /api/events`, `/api/sessions` and `/api/questions` (open events only, plus a `full` flag per session, no counts or personal data). Used by the Netlify function `/api/events` |
-| `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code), optional `sessions` (ids) and `answers` (`[{question: code, value}]`), write-only |
+| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors, Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
+| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (active only, read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/questions` (open events only, no personal data). Used by the Netlify function `/api/events` |
+| `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code) and `answers` (`[{question: code, value}]`), write-only |
 
-### Events, sessions, questions and registrations
+### Events, questions and registrations
 
 Registrations are per **event**: a sitNL edition or a codejam. Organisers
 manage them in the **Events** tile: title, date and whether registration is
@@ -26,9 +26,8 @@ event is saved first; it is the part after `?event=` in the link
 `https://sitnl.nl/register.html?event=<code>`. An event only appears on
 sitnl.nl while `open` is set.
 
-- **Sessions** (codejams): title, time, optional capacity. A session belongs to
-  exactly one event; visitors choose from the sessions of the event they
-  register for. A full session is refused (409).
+- **Codejams** are events of their own: several codejams on the same day are
+  several events, each with its own questions and its own list of participants.
 - **Questions**: the form is built from the questions of the event, nothing is
   fixed. Pick the type from a drop-down: short text, long text, yes/no,
   choose one, choose several. For the two choice types type the options in

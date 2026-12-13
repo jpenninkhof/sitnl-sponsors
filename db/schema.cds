@@ -37,41 +37,12 @@ entity Events : cuid
         @mandatory;
     eventDate : Date;
     open : Boolean default false;
-    sessions : Composition of many Sessions on sessions.event = $self;
     questions : Composition of many Questions on questions.event = $self;
 }
 
 annotate Events with @assert.unique :
 {
     code : [ code ],
-};
-
-/**
- * A session within an event (a codejam topic). Visitors choose the
- * sessions they want to join when they register.
- */
-entity Sessions : cuid
-{
-    event : Association to Events
-        @mandatory;
-    title : String(150)
-        @mandatory;
-    description : String(1000);
-    startsAt : String(40);
-    // Empty means unlimited
-    capacity : Integer;
-}
-
-/** The sessions a visitor chose with a registration. */
-entity RegistrationSessions : cuid
-{
-    registration : Association to Registrations;
-    session : Association to Sessions;
-}
-
-annotate RegistrationSessions with @assert.unique :
-{
-    choice : [ registration, session ],
 };
 
 type QuestionType : String(20) enum {
@@ -163,7 +134,6 @@ entity Registrations : cuid, managed
         @PersonalData.IsPotentiallyPersonal;
     consentAt : Timestamp
         @mandatory;
-    sessions : Composition of many RegistrationSessions on sessions.registration = $self;
     answers : Composition of many Answers on answers.registration = $self;
 }
 

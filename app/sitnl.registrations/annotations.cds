@@ -30,7 +30,6 @@ annotate service.Registrations with @(
     ],
     UI.Facets : [
         { $Type : 'UI.ReferenceFacet', ID : 'Visitor', Label : 'Visitor', Target : '@UI.FieldGroup#Visitor' },
-        { $Type : 'UI.ReferenceFacet', ID : 'Sessions', Label : 'Chosen sessions', Target : 'sessions/@UI.LineItem' },
         { $Type : 'UI.ReferenceFacet', ID : 'Answers', Label : 'Answers', Target : 'answers/@UI.LineItem' },
         { $Type : 'UI.ReferenceFacet', ID : 'Admin', Label : 'Administration', Target : '@UI.FieldGroup#Admin' },
     ],
@@ -64,15 +63,6 @@ annotate service.Registrations with {
         };
 };
 
-annotate service.RegistrationSessions with @(
-    UI.LineItem : [ { $Type : 'UI.DataField', Value : session_ID, Label : 'Session' } ],
-);
-annotate service.RegistrationSessions with {
-    ID           @UI.Hidden;
-    registration @UI.Hidden;
-    session      @title : 'Session'
-        @Common.Text : { $value : session.title, ![@UI.TextArrangement] : #TextOnly };
-};
 
 annotate service.Answers with @(
     UI.PresentationVariant : { SortOrder : [ { Property : code } ], Visualizations : [ '@UI.LineItem' ] },

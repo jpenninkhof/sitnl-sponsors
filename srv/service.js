@@ -17,12 +17,11 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             if (req.data.confirmation !== 'DELETE') {
                 return req.error(400, 'Type DELETE to remove the registrations.');
             }
-            const { Registrations, RegistrationSessions, Answers, Events } = cds.entities('sitnl');
+            const { Registrations, Answers, Events } = cds.entities('sitnl');
             const ev = await SELECT.one.from(Events).columns('ID').where({ code: req.data.event });
             if (!ev) return req.error(404, 'Unknown event code.');
             const regs = SELECT.from(Registrations).columns('ID').where({ event_ID: ev.ID });
             await DELETE.from(Answers).where({ registration_ID: { in: regs } });
-            await DELETE.from(RegistrationSessions).where({ registration_ID: { in: regs } });
             const count = await DELETE.from(Registrations).where({ event_ID: ev.ID });
             cds.log('registrations').info(`Registrations purged for ${req.data.event} (${count})`);
             return count;
@@ -90,30 +89,25 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
         });
 
         this.on('exportRegistrations', async (req) => {
-            const { Events, Questions, Registrations, Sessions, RegistrationSessions, Answers } = cds.entities('sitnl');
+            const { Events, Questions, Registrations, Answers } = cds.entities('sitnl');
             const ev = await SELECT.one.from(Events).columns('ID', 'title').where({ code: req.data.event });
             if (!ev) return req.error(404, 'Unknown event code.');
             const questions = await SELECT.from(Questions).where({ event_ID: ev.ID }).orderBy('position');
             const regs = await SELECT.from(Registrations).where({ event_ID: ev.ID }).orderBy('createdAt');
             const ids = regs.map((r) => r.ID);
             const answers = ids.length ? await SELECT.from(Answers).where({ registration_ID: { in: ids } }) : [];
-            const chosen = ids.length ? await SELECT.from(RegistrationSessions).where({ registration_ID: { in: ids } }) : [];
-            const sessions = await SELECT.from(Sessions).columns('ID', 'title').where({ event_ID: ev.ID });
-            const title = Object.fromEntries(sessions.map((s) => [s.ID, s.title]));
 
             // One column per question, also for questions that were removed later
             const columns = new Map(questions.map((q) => [q.code, q.label + (q.sensitive ? ' (sensitive)' : '')]));
             for (const a of answers) if (!columns.has(a.code)) columns.set(a.code, a.label + (a.sensitive ? ' (sensitive)' : ''));
             const byReg = new Map();
             for (const a of answers) (byReg.get(a.registration_ID) || byReg.set(a.registration_ID, {}).get(a.registration_ID))[a.code] = a.value;
-            const picks = new Map();
-            for (const c of chosen) (picks.get(c.registration_ID) || picks.set(c.registration_ID, []).get(c.registration_ID)).push(title[c.session_ID] || '');
 
-            const head = ['Registered on', 'Name', 'Email', 'Sessions', ...columns.values()];
+            const head = ['Registered on', 'Name', 'Email', ...columns.values()];
             const lines = [head.map(csvCell).join(';')];
             for (const r of regs) {
                 const a = byReg.get(r.ID) || {};
-                lines.push([r.createdAt, r.name, r.email, (picks.get(r.ID) || []).join('; '), ...[...columns.keys()].map((c) => a[c] ?? '')].map(csvCell).join(';'));
+                lines.push([r.createdAt, r.name, r.email, ...[...columns.keys()].map((c) => a[c] ?? '')].map(csvCell).join(';'));
             }
             cds.log('registrations').info(`Registrations exported for ${req.data.event} (${regs.length})`);
             return Readable.from(Buffer.from('\ufeff' + lines.join('\r\n') + '\r\n', 'utf8'));

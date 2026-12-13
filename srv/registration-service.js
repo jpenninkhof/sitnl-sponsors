@@ -26,7 +26,7 @@ module.exports = class RegistrationService extends cds.ApplicationService {
                 if (value.length > max) return req.reject(400, `${field} is too long (max ${max}).`);
             }
 
-            const { Registrations, Events, Sessions, RegistrationSessions } = cds.entities('sitnl');
+            const { Registrations, Events } = cds.entities('sitnl');
             const { Questions } = cds.entities('sitnl');
 
             // Unknown or closed event: same neutral answer, nothing to learn from it.
@@ -34,14 +34,6 @@ module.exports = class RegistrationService extends cds.ApplicationService {
             if (!ev || !ev.open) {
                 LOG.info('Registration for unknown or closed event ignored');
                 return req.reject(404, 'Registration is not open for this event.');
-            }
-
-            const wanted = [...new Set(Array.isArray(d.sessions) ? d.sessions.map(clean).filter(Boolean) : [])];
-            let chosen = [];
-            if (wanted.length) {
-                chosen = await SELECT.from(Sessions).columns('ID', 'capacity')
-                    .where({ ID: { in: wanted }, event_ID: ev.ID });
-                if (chosen.length !== wanted.length) return req.reject(400, 'Unknown session.');
             }
 
             const questions = await SELECT.from(Questions).where({ event_ID: ev.ID });
@@ -55,19 +47,12 @@ module.exports = class RegistrationService extends cds.ApplicationService {
                 return RECEIVED;
             }
 
-            for (const s of chosen) {
-                if (s.capacity == null) continue;
-                const [{ n }] = await SELECT.from(RegistrationSessions).columns('count(*) as n').where({ session_ID: s.ID });
-                if (Number(n) >= s.capacity) return req.reject(409, 'A session you chose is full.');
-            }
-
             try {
                 await INSERT.into(Registrations).entries({
                     event_ID: ev.ID,
                     name,
                     email,
                     consentAt: new Date().toISOString(),
-                    sessions: chosen.map((s) => ({ session_ID: s.ID })),
                     answers: checked.answers.map((a) => ({ question_ID: a.question, code: a.code, label: a.label, sensitive: a.sensitive, value: a.value }))
                 });
             } catch (err) {

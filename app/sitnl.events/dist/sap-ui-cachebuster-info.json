@@ -1,15 +1,18 @@
 {
-  "Component-preload.js": 1797194226332,
-  "ext/controller/ObjectPageExt.controller.js": 1797163440493,
+  "index.html": 1797098862883,
+  "manifest.json": 1797196071379,
+  "ext/SelectSponsors.js": 1797196063793,
   "xs-app.json": 1797077547000,
-  "manifest.json": 1797193827741,
+  "ext/controller/ObjectPageExt.controller.js": 1797163440493,
   "Component.js": 1797098843785,
-  "Component-dbg.js": 1797098843785,
-  "Component.js.map": 1797194225752,
+  "ext/SelectSponsors-dbg.js": 1797196063793,
+  "ext/SelectSponsors.js.map": 1797196217178,
   "ext/controller/ObjectPageExt-dbg.controller.js": 1797163440493,
-  "ext/controller/ObjectPageExt.controller.js.map": 1797194225758,
-  "i18n/i18n.properties": 1797098843789,
-  "Component-preload.js.map": 1797194226332,
+  "ext/controller/ObjectPageExt.controller.js.map": 1797196217175,
+  "Component-dbg.js": 1797098843785,
+  "Component.js.map": 1797196217164,
+  "Component-preload.js": 1797196217842,
+  "Component-preload.js.map": 1797196217842,
   "ext/fragment/MoveColumn.fragment.xml": 1797163100310,
-  "index.html": 1797098862883
+  "i18n/i18n.properties": 1797098843789
 }

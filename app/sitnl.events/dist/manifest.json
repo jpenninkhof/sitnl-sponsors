@@ -156,8 +156,19 @@
               "controlConfiguration": {
                 "sponsors/@com.sap.vocabularies.UI.v1.LineItem#sponsors": {
                   "tableSettings": {
-                    "creationMode": { "name": "Inline", "createAtEnd": true },
+                    "creationMode": {
+                      "name": "Inline",
+                      "createAtEnd": true
+                    },
                     "type": "ResponsiveTable"
+                  },
+                  "actions": {
+                    "SelectSponsors": {
+                      "press": "sitnl.events.ext.SelectSponsors.onSelect",
+                      "visible": "{ui>/isEditable}",
+                      "enabled": true,
+                      "text": "Select sponsors…"
+                    }
                   }
                 },
                 "questions/@com.sap.vocabularies.UI.v1.LineItem": {

@@ -4,12 +4,6 @@ using { sitnl as my } from '../db/schema.cds';
 @protocol : 'rest'
 service sitnlApi
 {
-    annotate sponsors
-    {
-        name
-            @cds.api.ignore : ifnull;
-    }
-
     annotate sponsors with @restrict :
     [
         { grant : [ 'READ' ], to : [ 'any' ] }

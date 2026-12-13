@@ -5,7 +5,7 @@ annotate service.Registrations with @(
         TypeName       : 'Registration',
         TypeNamePlural : 'Registrations',
         Title          : { Value : name },
-        Description    : { Value : email },
+        Description    : { Value : event.title },
     },
     UI.SelectionFields : [ event_ID, createdAt ],
     UI.PresentationVariant : {
@@ -13,7 +13,7 @@ annotate service.Registrations with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        { $Type : 'UI.DataField', Value : event_ID },
+        { $Type : 'UI.DataField', Value : event_ID, ![@HTML5.CssDefaults] : { width : '12rem' } },
         { $Type : 'UI.DataField', Value : name },
         { $Type : 'UI.DataField', Value : email },
         { $Type : 'UI.DataField', Value : createdAt, Label : 'Registered on' },

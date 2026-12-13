@@ -56,10 +56,6 @@ annotate service.Sponsors with @(
             Value : facebookHandle,
             ![@UI.Hidden],
         },
-        {
-            $Type : 'UI.DataField',
-            Value : active,
-        },
     ],
     UI.Facets : [
         {
@@ -73,6 +69,12 @@ annotate service.Sponsors with @(
             Label : 'Details',
             ID : 'Details',
             Target : '@UI.FieldGroup#Details',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'Events',
+            Label : 'Events',
+            Target : 'events/@UI.LineItem',
         },
         {
             $Type : 'UI.ReferenceFacet',
@@ -121,10 +123,6 @@ annotate service.Sponsors with @(
                 $Type : 'UI.DataField',
                 Value : sponsortype,
             },
-            {
-                $Type : 'UI.DataField',
-                Value : active,
-            },
         ],
     },
     UI.FieldGroup #Details : {
@@ -154,3 +152,25 @@ annotate service.Sponsors with {
     logo @UI.MultiLineText : true
 };
 
+
+// The events a sponsor is connected to; the sponsor is listed on these events
+annotate service.EventSponsors with @(
+    UI.LineItem : [
+        { $Type : 'UI.DataField', Value : event_ID },
+    ],
+);
+annotate service.EventSponsors with {
+    ID    @UI.Hidden;
+    event @title : 'Event'
+        @Common.Text : { $value : event.title, ![@UI.TextArrangement] : #TextOnly }
+        @Common.ValueListWithFixedValues : true
+        @Common.ValueList : {
+            CollectionPath                : 'Events',
+            PresentationVariantQualifier  : 'newestFirst',
+            Parameters                    : [
+                { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : event_ID, ValueListProperty : 'ID' },
+                { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+                { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'eventDate' },
+            ],
+        };
+};

@@ -16,8 +16,17 @@ entity Sponsors : cuid
     youtubeHandle : String(50);
     instagramHandle : String(50);
     facebookHandle : String(50);
-    active : Boolean default true;
+    events : Composition of many EventSponsors on events.sponsor = $self;
 }
+
+/** A sponsor is master data; it is listed on the events it is connected to. */
+entity EventSponsors : cuid
+{
+    event : Association to Events @mandatory;
+    sponsor : Association to Sponsors;
+}
+
+annotate EventSponsors with @assert.unique : { eventSponsor : [ event, sponsor ] };
 
 annotate Sponsors with @assert.unique :
 {

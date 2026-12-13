@@ -13,6 +13,9 @@ service sitnlSrv
     entity Sponsors as
         projection on my.Sponsors;
 
+    entity EventSponsors as
+        projection on my.EventSponsors;
+
     @odata.draft.enabled
     entity Events as
         projection on my.Events;

@@ -5,7 +5,7 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 (eu10), single production space.
 
 - Launchpad: https://btp-ca-nl.launchpad.cfapps.eu10.hana.ondemand.com/lcapsitnl.sitnlLaunchpad-1.0.0/launchpadPage.html
-  with three tiles: **Sponsors**, **Events** and **Registrations**. Opening an app directly
+  with three tiles: **Events**, **Registrations** and **Sponsors**. Opening an app directly
   from the HTML5 repository redirects to this launchpad.
 - Service: https://btp-ca-nl-dev-sitnl-srv.cfapps.eu10-004.hana.ondemand.com
 
@@ -13,8 +13,8 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 | Service | Path | Who | What |
 |---|---|---|---|
-| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors, Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
-| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (active only, read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/questions` (open events only, no personal data). Used by the Netlify function `/api/events` |
+| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors (master data, each connected to the events it is listed on) and Events with Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
+| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (sponsors connected to an open event; `?event=<code>` for one event; read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/questions` (open events only, no personal data). Used by the Netlify function `/api/events` |
 | `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code) and `answers` (`[{question: code, value}]`), write-only |
 
 ### Events, questions and registrations
@@ -129,3 +129,7 @@ curl --user "$MOCK_USER:$MOCK_USER" -X POST localhost:4004/registration/register
   -H 'Content-Type: application/json' \
   -d '{"name":"Test","email":"test@example.com","lunch":true,"consent":true}'
 ```
+
+## Sponsors and events
+
+Sponsors are master data. A sponsor is listed on the events it is connected to (table *Events* on the sponsor page; `EventSponsors`). There is no `active` flag. When the schema with `EventSponsors` was first deployed, existing sponsors were connected to `sitnl2027` with the one-off task `srv/lib/link-sponsors.js`.

@@ -154,7 +154,15 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/Sponsors"
+              "contextPath": "/Sponsors",
+              "controlConfiguration": {
+                "events/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "creationMode": { "name": "Inline", "createAtEnd": true }
+                  }
+                }
+              }
             }
           },
           "controlAggregation": "midColumnPages",

@@ -17,9 +17,8 @@ service sitnlApi
         }
         excluding
         {
-            active
-        }
-        where active = true;
+            events
+        };
 
     // Open events and their questions, for the registration form on sitnl.nl.
     // No registrations and no personal data.

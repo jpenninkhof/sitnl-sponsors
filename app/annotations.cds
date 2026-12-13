@@ -16,8 +16,7 @@ annotate sitnlSrv.Sponsors with {
   linkedInHandle @title: 'LinkedIn Handle';
   youtubeHandle @title: 'YouTube Handle';
   instagramHandle @title: 'Instagram Handle';
-  facebookHandle @title: 'Facebook Handle';
-  active @title: 'Active'
+  facebookHandle @title: 'Facebook Handle'
 };
 
 annotate sitnlSrv.Sponsors with @UI.LineItem: [
@@ -31,8 +30,7 @@ annotate sitnlSrv.Sponsors with @UI.LineItem: [
     { $Type: 'UI.DataField', Value: linkedInHandle },
     { $Type: 'UI.DataField', Value: youtubeHandle },
     { $Type: 'UI.DataField', Value: instagramHandle },
-    { $Type: 'UI.DataField', Value: facebookHandle },
-    { $Type: 'UI.DataField', Value: active }
+    { $Type: 'UI.DataField', Value: facebookHandle }
 ];
 
 annotate sitnlSrv.Sponsors with @UI.FieldGroup #Main: {
@@ -47,8 +45,7 @@ annotate sitnlSrv.Sponsors with @UI.FieldGroup #Main: {
     { $Type: 'UI.DataField', Value: linkedInHandle },
     { $Type: 'UI.DataField', Value: youtubeHandle },
     { $Type: 'UI.DataField', Value: instagramHandle },
-    { $Type: 'UI.DataField', Value: facebookHandle },
-    { $Type: 'UI.DataField', Value: active }
+    { $Type: 'UI.DataField', Value: facebookHandle }
   ]
 };
 

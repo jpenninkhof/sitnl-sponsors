@@ -1,3 +1,2 @@
-ID;event_ID;name;email;lunch;dinner;dietaryRequirements;shareStory;questions;consentAt
-7b0a2b4e-6c1d-4d7e-9a51-1f2e3d4c5b6a;11111111-0000-4000-8000-000000000001;Test Bezoeker;test.bezoeker@example.com;true;true;Vegetarisch;false;;2026-12-12T12:00:00Z
-9c1d3e5f-7a8b-4c9d-8e0f-2a3b4c5d6e7f;11111111-0000-4000-8000-000000000001;Demo Spreker;demo.spreker@example.com;true;false;;true;Is er parkeergelegenheid?;2026-12-12T12:05:00Z
+ID;event_ID;name;email;consentAt
+7b0a2b4e-6c1d-4d7e-9a51-1f2e3d4c5b6a;11111111-0000-4000-8000-000000000001;Test Bezoeker;test.bezoeker@example.com;2026-12-12T12:00:00Z

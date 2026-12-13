@@ -152,7 +152,25 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/Events"
+              "contextPath": "/Events",
+              "controlConfiguration": {
+                "sessions/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "creationMode": {
+                      "name": "InlineCreationRows"
+                    },
+                    "type": "ResponsiveTable"
+                  }
+                },
+                "questions/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "creationMode": {
+                      "name": "InlineCreationRows"
+                    },
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
             }
           },
           "controlAggregation": "midColumnPages",

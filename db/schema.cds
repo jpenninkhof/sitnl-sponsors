@@ -36,11 +36,8 @@ entity Events : cuid
         @mandatory;
     eventDate : Date;
     open : Boolean default false;
-    // Whether the form asks for lunch/dinner and dietary requirements
-    meals : Boolean default true;
-    // Whether the form offers to share a story on stage
-    stories : Boolean default false;
     sessions : Composition of many Sessions on sessions.event = $self;
+    questions : Composition of many Questions on questions.event = $self;
 }
 
 annotate Events with @assert.unique :
@@ -76,6 +73,66 @@ annotate RegistrationSessions with @assert.unique :
     choice : [ registration, session ],
 };
 
+type QuestionType : String(20) enum {
+    text;        // one line
+    longtext;    // several lines
+    yesno;       // checkbox, answer is yes or no
+    choice;      // one of the options
+    multichoice; // any of the options
+};
+
+/**
+ * A question on the registration form of one event. Fully defined by the
+ * organizers per event; copy them from an earlier event as a starting point.
+ */
+entity Questions : cuid
+{
+    event : Association to Events
+        @mandatory;
+    // Order on the form; a question can only depend on an earlier one
+    position : Integer default 10;
+    // Stable key within the event, used by the form and the export (e.g. dinner)
+    code : String(40)
+        @mandatory;
+    label : String(200)
+        @mandatory;
+    help : String(500);
+    type : QuestionType default 'text'
+        @mandatory;
+    // choice / multichoice: one option per line
+    options : String(1000);
+    // For yes/no this means: must be ticked
+    required : Boolean default false;
+    // May reveal health or religion (GDPR art. 9), shown with a notice on the form
+    sensitive : Boolean default false;
+    // Only ask when the answer to this question matches. Value empty: any
+    // answer other than empty or no. Value set: that answer (or option).
+    showIfCode : String(40);
+    showIfValue : String(200);
+}
+
+annotate Questions with @assert.unique :
+{
+    perEvent : [ event, code ],
+};
+
+/**
+ * What a visitor answered. The question text is copied, so the answer stays
+ * readable when the question is changed or removed later.
+ */
+@PersonalData.EntitySemantics : 'Other'
+entity Answers : cuid
+{
+    registration : Association to Registrations;
+    question : Association to Questions;
+    code : String(40);
+    label : String(200);
+    sensitive : Boolean default false;
+    // Several choices are separated by a semicolon
+    value : String(2000)
+        @PersonalData.IsPotentiallyPersonal;
+}
+
 /**
  * Visitor registrations for an event, submitted once via the
  * registration form on sitnl.nl. Contains personal data (GDPR):
@@ -94,17 +151,10 @@ entity Registrations : cuid, managed
         @mandatory
         @PersonalData.FieldSemantics : 'DataSubjectID'
         @PersonalData.IsPotentiallyPersonal;
-    lunch : Boolean default false;
-    dinner : Boolean default false;
-    // May reveal health or religion (GDPR art. 9), used for catering only
-    dietaryRequirements : String(500)
-        @PersonalData.IsPotentiallySensitive;
-    shareStory : Boolean default false;
-    questions : String(2000)
-        @PersonalData.IsPotentiallyPersonal;
     consentAt : Timestamp
         @mandatory;
     sessions : Composition of many RegistrationSessions on sessions.registration = $self;
+    answers : Composition of many Answers on answers.registration = $self;
 }
 
 annotate Registrations with @assert.unique :

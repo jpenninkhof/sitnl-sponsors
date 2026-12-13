@@ -20,6 +20,9 @@ service sitnlSrv
     entity Sessions as
         projection on my.Sessions;
 
+    entity Questions as
+        projection on my.Questions;
+
     // Registrations come in through RegistrationService only. Organizers
     // can read them and delete individual entries (e.g. on request).
     @Capabilities : {
@@ -33,6 +36,33 @@ service sitnlSrv
 
     entity RegistrationSessions as
         projection on my.RegistrationSessions;
+
+    @readonly
+    entity Answers as
+        projection on my.Answers;
+
+    @Core.MediaType : 'text/csv'
+    @Core.ContentDisposition.Filename : 'registrations.csv'
+    @Core.ContentDisposition.Type : 'attachment'
+    type csv : LargeBinary;
+
+    /**
+     * Adds questions to an event, copied from another event. Leave the source
+     * empty to add the standard set (meals, dietary requirements, story, questions).
+     * Questions with a code that already exists on the target are skipped.
+     */
+    action copyQuestions(
+        target : String(40) @title : 'Add to event (code)',
+        source : String(40) @title : 'Copy from event (code, empty = standard set)'
+    ) returns Integer;
+
+    /**
+     * All registrations of one event as CSV (opens in Excel): one row per
+     * visitor, one column per question, plus the chosen sessions.
+     */
+    action exportRegistrations(
+        event : String(40) @title : 'Event code'
+    ) returns csv;
 
     /**
      * Deletes the registrations of one event, e.g. after the event. Requires

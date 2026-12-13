@@ -17,11 +17,10 @@ service RegistrationService
         sessions            : many String(36),
         name                : String(100),
         email               : String(254),
-        lunch               : Boolean,
-        dinner              : Boolean,
-        dietaryRequirements : String(500),
-        shareStory          : Boolean,
-        questions           : String(2000),
+        answers             : many {
+            question : String(40);   // code of the question
+            value    : String(2000); // several choices separated by a line break
+        },
         consent             : Boolean
     ) returns {
         status : String;

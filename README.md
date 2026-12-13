@@ -13,20 +13,39 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 | Service | Path | Who | What |
 |---|---|---|---|
-| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors, Events with Sessions (draft, edit), Registrations (read, delete), action `purgeRegistrations(event, confirmation)` |
-| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (active only, read by the sitnl.nl build `agenda/main.go`); `GET /api/events` and `/api/sessions` (open events only, plus a `full` flag per session, no counts or personal data). Used by the Netlify function `/api/events` |
-| `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code) and optional `sessions` (ids), write-only |
+| `sitnlSrv` | `/odata` | role **Organizer** | Sponsors, Events with Sessions and Questions (draft, edit), Registrations with Answers (read, delete), actions `copyQuestions`, `exportRegistrations`, `purgeRegistrations(event, confirmation)` |
+| `sitnlApi` | `/api` | anyone | `GET /api/sponsors` (active only, read by the sitnl.nl build `agenda/main.go`); `GET /api/events`, `/api/sessions` and `/api/questions` (open events only, plus a `full` flag per session, no counts or personal data). Used by the Netlify function `/api/events` |
+| `RegistrationService` | `/registration` | technical authority **RegistrationWriter** | `POST /registration/register` with `event` (code), optional `sessions` (ids) and `answers` (`[{question: code, value}]`), write-only |
 
-### Events, sessions and registrations
+### Events, sessions, questions and registrations
 
 Registrations are per **event**: a sitNL edition (`sitnl-2027`) or a codejam
 (`codejam-2027-03`). Organisers manage them in the **Events** tile: code,
-title, date, whether registration is `open`, and whether the form asks for
-meals and a story. A codejam event has **Sessions** (title, time, optional
-capacity); visitors choose the sessions they want to join. A session belongs to
-exactly one event. The same email address can register for several events (also
-for different editions), once per event. A full session is refused (409).
-An event only appears on sitnl.nl while `open` is set.
+title, date and whether registration is `open`. An event only appears on
+sitnl.nl while `open` is set.
+
+- **Sessions** (codejams): title, time, optional capacity. A session belongs to
+  exactly one event; visitors choose from the sessions of the event they
+  register for. A full session is refused (409).
+- **Questions**: the form is built from the questions of the event, nothing is
+  fixed. Types: `text`, `longtext`, `yesno`, `choice`, `multichoice` (one
+  option per line). Per question: order, code (stable key, used in the
+  export), required (yes/no: must be ticked), sensitive (shows a notice;
+  e.g. dietary requirements, GDPR art. 9) and an optional condition
+  "only ask if question X equals Y" (value empty: any answer except no). A
+  question can only depend on an earlier one. The Events list has the action
+  **Add questions to an event**: copy the questions of another event, or leave
+  the source empty for the standard set (meals, dietary requirements, story,
+  questions). Codes that already exist are skipped.
+- **Answers** are stored as one row per answer with a copy of the question
+  text, so they stay readable when a question changes or is removed. The
+  server validates every answer against the questions of the event; answers
+  to unknown or hidden questions are dropped.
+- One registration per email address per event. The same address can register
+  for several events and for later editions.
+- **Download participants (CSV)** in the Registrations app: all registrations
+  of one event, one row per visitor, one column per question (`;`-separated,
+  opens in Excel). Needs `@sap/cds` 8.9 or later (media from actions).
 
 ### Registrations and GDPR
 

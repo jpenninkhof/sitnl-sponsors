@@ -35,9 +35,19 @@ service sitnlApi
     entity events as
         projection on my.Events
         {
-            ID, code, title, eventDate, meals, stories
+            ID, code, title, eventDate
         }
         where open = true;
+
+    @readonly
+    @restrict : [ { grant : [ 'READ' ], to : [ 'any' ] } ]
+    entity questions as
+        projection on my.Questions
+        {
+            ID, event.ID as event_ID, position, code, label, help, type, options,
+            required, sensitive, showIfCode, showIfValue
+        }
+        where event.open = true;
 
     @readonly
     @restrict : [ { grant : [ 'READ' ], to : [ 'any' ] } ]

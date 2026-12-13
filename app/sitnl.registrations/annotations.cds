@@ -7,7 +7,7 @@ annotate service.Registrations with @(
         Title          : { Value : name },
         Description    : { Value : email },
     },
-    UI.SelectionFields : [ event_ID, lunch, dinner, shareStory, createdAt ],
+    UI.SelectionFields : [ event_ID, createdAt ],
     UI.PresentationVariant : {
         SortOrder      : [ { Property : createdAt, Descending : true } ],
         Visualizations : [ '@UI.LineItem' ],
@@ -16,35 +16,28 @@ annotate service.Registrations with @(
         { $Type : 'UI.DataField', Value : event_ID },
         { $Type : 'UI.DataField', Value : name },
         { $Type : 'UI.DataField', Value : email },
-        { $Type : 'UI.DataField', Value : lunch },
-        { $Type : 'UI.DataField', Value : dinner },
-        { $Type : 'UI.DataField', Value : dietaryRequirements },
-        { $Type : 'UI.DataField', Value : shareStory },
-        { $Type : 'UI.DataField', Value : questions },
         { $Type : 'UI.DataField', Value : createdAt, Label : 'Registered on' },
         {
             $Type  : 'UI.DataFieldForAction',
             Action : 'sitnlSrv.EntityContainer/purgeRegistrations',
             Label  : 'Delete registrations of an event',
         },
+        {
+            $Type  : 'UI.DataFieldForAction',
+            Action : 'sitnlSrv.EntityContainer/exportRegistrations',
+            Label  : 'Download participants (CSV)',
+        },
     ],
     UI.Facets : [
         { $Type : 'UI.ReferenceFacet', ID : 'Visitor', Label : 'Visitor', Target : '@UI.FieldGroup#Visitor' },
         { $Type : 'UI.ReferenceFacet', ID : 'Sessions', Label : 'Chosen sessions', Target : 'sessions/@UI.LineItem' },
-        { $Type : 'UI.ReferenceFacet', ID : 'Attendance', Label : 'Attendance', Target : '@UI.FieldGroup#Attendance' },
+        { $Type : 'UI.ReferenceFacet', ID : 'Answers', Label : 'Answers', Target : 'answers/@UI.LineItem' },
         { $Type : 'UI.ReferenceFacet', ID : 'Admin', Label : 'Administration', Target : '@UI.FieldGroup#Admin' },
     ],
     UI.FieldGroup #Visitor : { Data : [
         { Value : event_ID },
         { Value : name },
         { Value : email },
-        { Value : shareStory },
-        { Value : questions },
-    ] },
-    UI.FieldGroup #Attendance : { Data : [
-        { Value : lunch },
-        { Value : dinner },
-        { Value : dietaryRequirements },
     ] },
     UI.FieldGroup #Admin : { Data : [
         { Value : createdAt, Label : 'Registered on' },
@@ -56,11 +49,6 @@ annotate service.Registrations with {
     ID                  @UI.Hidden;
     name                @title : 'Name';
     email               @title : 'Email';
-    lunch               @title : 'Lunch (12:00)';
-    dinner              @title : 'Dinner (17:30)';
-    dietaryRequirements @title : 'Dietary requirements';
-    shareStory          @title : 'Wants to share a story';
-    questions           @title : 'Questions'  @UI.MultiLineText;
     consentAt           @title : 'Privacy consent given on';
 };
 
@@ -84,4 +72,22 @@ annotate service.RegistrationSessions with {
     registration @UI.Hidden;
     session      @title : 'Session'
         @Common.Text : { $value : session.title, ![@UI.TextArrangement] : #TextOnly };
+};
+
+annotate service.Answers with @(
+    UI.PresentationVariant : { SortOrder : [ { Property : code } ], Visualizations : [ '@UI.LineItem' ] },
+    UI.LineItem : [
+        { $Type : 'UI.DataField', Value : label },
+        { $Type : 'UI.DataField', Value : value },
+        { $Type : 'UI.DataField', Value : sensitive },
+    ],
+);
+annotate service.Answers with {
+    ID           @UI.Hidden;
+    registration @UI.Hidden;
+    question     @UI.Hidden;
+    code         @UI.Hidden;
+    label        @title : 'Question';
+    value        @title : 'Answer' @UI.MultiLineText;
+    sensitive    @title : 'Sensitive';
 };

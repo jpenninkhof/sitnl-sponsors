@@ -21,7 +21,18 @@ service sitnlSrv
         projection on my.Sessions;
 
     entity Questions as
-        projection on my.Questions;
+        projection on my.Questions
+        actions {
+            // Change the order on the form by moving a question up or down
+            @Common.SideEffects : { TargetEntities : [ '_it/event/questions' ] }
+            action moveUp();
+            @Common.SideEffects : { TargetEntities : [ '_it/event/questions' ] }
+            action moveDown();
+        };
+
+    @readonly
+    entity QuestionTypes as
+        projection on my.QuestionTypes;
 
     // Registrations come in through RegistrationService only. Organizers
     // can read them and delete individual entries (e.g. on request).
@@ -48,12 +59,12 @@ service sitnlSrv
 
     /**
      * Adds questions to an event, copied from another event. Leave the source
-     * empty to add the standard set (meals, dietary requirements, story, questions).
+     * empty to add the standard set (lunch, dinner, dietary requirements, story, questions).
      * Questions with a code that already exists on the target are skipped.
      */
     action copyQuestions(
-        target : String(40) @title : 'Add to event (code)',
-        source : String(40) @title : 'Copy from event (code, empty = standard set)'
+        target : String(40) @title : 'Add questions to event',
+        source : String(40) @title : 'Copy from event (empty = standard set)'
     ) returns Integer;
 
     /**
@@ -61,7 +72,7 @@ service sitnlSrv
      * visitor, one column per question, plus the chosen sessions.
      */
     action exportRegistrations(
-        event : String(40) @title : 'Event code'
+        event : String(40) @title : 'Event'
     ) returns csv;
 
     /**
@@ -69,7 +80,7 @@ service sitnlSrv
      * typing DELETE. Other events are left alone.
      */
     action purgeRegistrations(
-        event        : String(40) @title : 'Event code',
+        event        : String(40) @title : 'Event',
         confirmation : String(20) @title : 'Type DELETE to confirm'
     ) returns Integer;
 }

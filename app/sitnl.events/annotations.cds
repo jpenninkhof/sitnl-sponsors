@@ -39,7 +39,7 @@ annotate service.Events with @(
 annotate service.Events with {
     ID        @UI.Hidden;
     title     @title : 'Title';
-    code      @title : 'Code' @Common.QuickInfo : 'Used by the registration form, e.g. sitnl-2027 or codejam-2027-03';
+    code      @title : 'Code' @Common.FieldControl : #ReadOnly @Common.QuickInfo : 'Generated from the title when you save. It is the part after ?event= in the registration link.';
     eventDate @title : 'Date';
     open      @title : 'Registration open';
 };
@@ -51,64 +51,69 @@ annotate service.Questions with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        { $Type : 'UI.DataField', Value : position },
-        { $Type : 'UI.DataField', Value : code },
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveUp', Label : 'Up', Inline : true, IconUrl : 'sap-icon://navigation-up-arrow' },
+        { $Type : 'UI.DataFieldForAction', Action : 'sitnlSrv.moveDown', Label : 'Down', Inline : true, IconUrl : 'sap-icon://navigation-down-arrow' },
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : type },
         { $Type : 'UI.DataField', Value : options },
         { $Type : 'UI.DataField', Value : required },
         { $Type : 'UI.DataField', Value : sensitive },
+        { $Type : 'UI.DataField', Value : help },
         { $Type : 'UI.DataField', Value : showIfCode },
         { $Type : 'UI.DataField', Value : showIfValue },
-        { $Type : 'UI.DataField', Value : help },
     ],
 );
 
 annotate service.Questions with {
     ID          @UI.Hidden;
     event       @UI.Hidden;
-    position    @title : 'Order'
-                @Common.QuickInfo : 'Order on the form. A question can only depend on an earlier one.';
-    code        @title : 'Code'
-                @Common.QuickInfo : 'Short key used in the export, e.g. dinner. Do not change it after people registered.';
+    position    @UI.Hidden;
+    code        @UI.Hidden;
     label       @title : 'Question';
     help        @title : 'Help text';
     type        @title : 'Type'
-                @Common.QuickInfo : 'text, longtext, yesno, choice or multichoice';
-    options     @title : 'Options'
-                @Common.QuickInfo : 'For choice and multichoice: one option per line';
+                @Common.ValueListWithFixedValues : true
+                @Common.ValueList : {
+                    CollectionPath : 'QuestionTypes',
+                    Parameters     : [
+                        { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : type, ValueListProperty : 'code' },
+                        { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'name' },
+                        { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'description' },
+                    ],
+                };
+    options     @title : 'Options (separate with ;)'
+                @Common.QuickInfo : 'Only for "Choose one" and "Choose several". Separate the options with a semicolon, for example: Lunch (12:00); Dinner (17:30)';
     required    @title : 'Required'
                 @Common.QuickInfo : 'For yes/no: must be ticked';
     sensitive   @title : 'Sensitive'
                 @Common.QuickInfo : 'Can reveal health or religion. The form shows a notice.';
-    showIfCode  @title : 'Only ask if question (code)';
-    showIfValue @title : 'equals (empty: any answer)';
+    showIfCode  @title : 'Only ask if question'
+                @Common.QuickInfo : 'Pick an earlier question (saved before). Leave empty to always ask.'
+                @Common.ValueList : {
+                    CollectionPath : 'Questions',
+                    Parameters     : [
+                        { $Type : 'Common.ValueListParameterIn', LocalDataProperty : event_ID, ValueListProperty : 'event_ID' },
+                        { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : showIfCode, ValueListProperty : 'code' },
+                        { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'label' },
+                    ],
+                };
+    showIfValue @title : 'has the answer'
+                @Common.QuickInfo : 'Leave empty to ask whenever that question has any answer other than no';
 };
 
-annotate service.Sessions with @(
-    UI.HeaderInfo : { TypeName : 'Session', TypeNamePlural : 'Sessions', Title : { Value : title } },
-    UI.LineItem : [
-        { $Type : 'UI.DataField', Value : title },
-        { $Type : 'UI.DataField', Value : startsAt },
-        { $Type : 'UI.DataField', Value : capacity },
-        { $Type : 'UI.DataField', Value : description },
-    ],
-    UI.Facets : [
-        { $Type : 'UI.ReferenceFacet', ID : 'Session', Label : 'Session', Target : '@UI.FieldGroup#Session' },
-    ],
-    UI.FieldGroup #Session : { Data : [
-        { Value : title },
-        { Value : startsAt },
-        { Value : capacity },
-        { Value : description },
-    ] },
+annotate service.copyQuestions with (
+    target @Common.ValueList : {
+        CollectionPath : 'Events',
+        Parameters     : [
+            { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : target, ValueListProperty : 'code' },
+            { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+        ],
+    },
+    source @Common.ValueList : {
+        CollectionPath : 'Events',
+        Parameters     : [
+            { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : source, ValueListProperty : 'code' },
+            { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+        ],
+    }
 );
-
-annotate service.Sessions with {
-    ID          @UI.Hidden;
-    event       @UI.Hidden;
-    title       @title : 'Title';
-    description @title : 'Description' @UI.MultiLineText;
-    startsAt    @title : 'Starts at';
-    capacity    @title : 'Capacity' @Common.QuickInfo : 'Leave empty for unlimited';
-};

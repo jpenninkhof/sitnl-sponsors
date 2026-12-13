@@ -1,0 +1,6 @@
+code;name;description
+text;Short text;One line of text
+longtext;Long text;Several lines of text
+yesno;Yes / no;A checkbox, the answer is yes or no
+choice;Choose one;Pick one of the options
+multichoice;Choose several;Pick any of the options

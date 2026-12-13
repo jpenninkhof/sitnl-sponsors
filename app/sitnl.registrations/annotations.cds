@@ -91,3 +91,23 @@ annotate service.Answers with {
     value        @title : 'Answer' @UI.MultiLineText;
     sensitive    @title : 'Sensitive';
 };
+
+annotate service.exportRegistrations with (
+    event @Common.ValueList : {
+        CollectionPath : 'Events',
+        Parameters     : [
+            { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : event, ValueListProperty : 'code' },
+            { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+        ],
+    }
+);
+
+annotate service.purgeRegistrations with (
+    event @Common.ValueList : {
+        CollectionPath : 'Events',
+        Parameters     : [
+            { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : event, ValueListProperty : 'code' },
+            { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+        ],
+    }
+);

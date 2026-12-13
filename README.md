@@ -19,24 +19,30 @@ repository and the visitor registrations. Runs in subaccount `btp-ca-nl`
 
 ### Events, sessions, questions and registrations
 
-Registrations are per **event**: a sitNL edition (`sitnl-2027`) or a codejam
-(`codejam-2027-03`). Organisers manage them in the **Events** tile: code,
-title, date and whether registration is `open`. An event only appears on
+Registrations are per **event**: a sitNL edition or a codejam. Organisers
+manage them in the **Events** tile: title, date and whether registration is
+`open`. The event **code** (`sitnl-2027`) is generated from the title when the
+event is saved first; it is the part after `?event=` in the link
+`https://sitnl.nl/register.html?event=<code>`. An event only appears on
 sitnl.nl while `open` is set.
 
 - **Sessions** (codejams): title, time, optional capacity. A session belongs to
   exactly one event; visitors choose from the sessions of the event they
   register for. A full session is refused (409).
 - **Questions**: the form is built from the questions of the event, nothing is
-  fixed. Types: `text`, `longtext`, `yesno`, `choice`, `multichoice` (one
-  option per line). Per question: order, code (stable key, used in the
-  export), required (yes/no: must be ticked), sensitive (shows a notice;
-  e.g. dietary requirements, GDPR art. 9) and an optional condition
-  "only ask if question X equals Y" (value empty: any answer except no). A
-  question can only depend on an earlier one. The Events list has the action
+  fixed. Pick the type from a drop-down: short text, long text, yes/no,
+  choose one, choose several. For the two choice types type the options in
+  one field, **separated by a semicolon** (`Lunch (12:00); Dinner (17:30)`).
+  Change the order with the up/down buttons in the table; new questions go to
+  the end. Per question: required (yes/no: must be ticked), sensitive (shows a
+  notice; e.g. dietary requirements, GDPR art. 9) and an optional condition
+  "only ask if question X has the answer Y" (answer empty: any answer except
+  no). A question can only depend on an earlier one that is already saved.
+  The question code (used in the export) is generated from the text when the
+  question is saved first and stays the same when the text changes. The Events list has the action
   **Add questions to an event**: copy the questions of another event, or leave
-  the source empty for the standard set (meals, dietary requirements, story,
-  questions). Codes that already exist are skipped.
+  the source empty for the standard set (lunch, dinner, dietary requirements,
+  story, questions: the fields of the first registration mail). Codes that already exist are skipped.
 - **Answers** are stored as one row per answer with a copy of the question
   text, so they stay readable when a question changes or is removed. The
   server validates every answer against the questions of the event; answers

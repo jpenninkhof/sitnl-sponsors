@@ -1,8 +1,6 @@
 ID;event_ID;position;code;label;help;type;options;required;sensitive;showIfCode;showIfValue
-33333333-0000-4000-8000-000000000001;11111111-0000-4000-8000-000000000001;10;meals;Will you join us for a meal?;;multichoice;"Lunch (12:00)
-Dinner (17:30)";false;false;;
+33333333-0000-4000-8000-000000000001;11111111-0000-4000-8000-000000000001;10;meals;Will you join us for a meal?;;multichoice;"Lunch (12:00); Dinner (17:30)";false;false;;
 33333333-0000-4000-8000-000000000002;11111111-0000-4000-8000-000000000001;20;dietary;Dietary requirements;Only used for catering;text;;false;true;meals;
 33333333-0000-4000-8000-000000000003;11111111-0000-4000-8000-000000000001;30;story;I would like to share a story;;yesno;;false;false;;
 33333333-0000-4000-8000-000000000004;11111111-0000-4000-8000-000000000002;10;laptop;Bring your own laptop;;yesno;;true;false;;
-33333333-0000-4000-8000-000000000005;11111111-0000-4000-8000-000000000002;20;level;Experience level;;choice;"Beginner
-Advanced";true;false;;
+33333333-0000-4000-8000-000000000005;11111111-0000-4000-8000-000000000002;20;level;Experience level;;choice;"Beginner; Advanced";true;false;;

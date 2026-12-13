@@ -4,7 +4,8 @@
 
 const MAX_LENGTH = { text: 500, longtext: 2000, yesno: 3, choice: 200, multichoice: 2000 };
 
-const optionsOf = (q) => (q.options || '').split('\n').map((o) => o.trim()).filter(Boolean);
+// Options are separated by a semicolon
+const optionsOf = (q) => (q.options || '').split(';').map((o) => o.trim()).filter(Boolean);
 
 // A question is shown when it has no condition, or when the answer to the
 // question it depends on matches. Without a value any answer other than

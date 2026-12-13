@@ -30,8 +30,9 @@ annotate Sponsors with @assert.unique :
  */
 entity Events : cuid
 {
-    code : String(40)
-        @mandatory;      // used by the registration form, e.g. sitnl-2027
+    // Generated from the title when the event is saved first (e.g. sitnl-2027);
+    // used in the registration link on sitnl.nl
+    code : String(40);
     title : String(100)
         @mandatory;
     eventDate : Date;
@@ -81,6 +82,14 @@ type QuestionType : String(20) enum {
     multichoice; // any of the options
 };
 
+/** The kinds of question an organizer can pick (reference data, see db/data). */
+entity QuestionTypes
+{
+    key code : String(20);
+    name : String(60);
+    description : String(200);
+}
+
 /**
  * A question on the registration form of one event. Fully defined by the
  * organizers per event; copy them from an earlier event as a starting point.
@@ -89,17 +98,18 @@ entity Questions : cuid
 {
     event : Association to Events
         @mandatory;
-    // Order on the form; a question can only depend on an earlier one
+    // Order on the form, set by moving questions up and down; a question can
+    // only depend on an earlier one
     position : Integer default 10;
-    // Stable key within the event, used by the form and the export (e.g. dinner)
-    code : String(40)
-        @mandatory;
+    // Generated from the question text when it is saved first; stays the same
+    // when the text changes. Used by the form and the export.
+    code : String(40);
     label : String(200)
         @mandatory;
     help : String(500);
     type : QuestionType default 'text'
         @mandatory;
-    // choice / multichoice: one option per line
+    // choice / multichoice: the options, separated by a semicolon
     options : String(1000);
     // For yes/no this means: must be ticked
     required : Boolean default false;

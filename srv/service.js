@@ -1,12 +1,8 @@
 const cds = require('@sap/cds');
 const { Readable } = require('stream');
 
-const STANDARD_QUESTIONS = [
-    { position: 10, code: 'meals', label: 'Will you join us for a meal?', type: 'multichoice', options: 'Lunch (12:00)\nDinner (17:30)' },
-    { position: 20, code: 'dietary', label: 'Dietary requirements', help: 'For example vegetarian, halal or a food allergy. Only used for catering.', type: 'text', sensitive: true, showIfCode: 'meals' },
-    { position: 30, code: 'story', label: 'I’d like to share a story on stage. We’ll get in touch about the call for papers.', type: 'yesno' },
-    { position: 40, code: 'questions', label: 'Questions for us', type: 'longtext' }
-];
+const STANDARD_QUESTIONS = require('./lib/standard-questions');
+const { slug, unique } = require('./lib/slug');
 
 // Excel: cells starting with these characters would run as a formula
 const csvCell = (v) => {
@@ -31,6 +27,48 @@ module.exports = class sitnlSrv extends cds.ApplicationService {
             cds.log('registrations').info(`Registrations purged for ${req.data.event} (${count})`);
             return count;
         });
+        const { Questions, Events } = this.entities;
+
+        // Codes are generated: the event code from the title, a question code from
+        // the question text. They stay fixed once set.
+        this.before(['CREATE', 'UPDATE'], Events, async (req) => {
+            const db = cds.entities('sitnl');
+            const d = req.data;
+            const current = await SELECT.one.from(db.Events).columns('code').where({ ID: d.ID });
+            if (!(d.code || current?.code) && d.title) {
+                const others = await SELECT.from(db.Events).columns('code').where({ ID: { '!=': d.ID } });
+                d.code = unique(slug(d.title), new Set(others.map((e) => e.code)));
+            }
+            const kids = d.questions || [];
+            const existing = await SELECT.from(db.Questions).columns('code').where({ event_ID: d.ID });
+            const taken = new Set([...existing.map((q) => q.code), ...kids.map((q) => q.code)].filter(Boolean));
+            for (const q of kids) if (!q.code) q.code = unique(slug(q.label), taken);
+        });
+
+        // New questions go to the end of the form: nobody has to type a number.
+        this.before('NEW', Questions.drafts, async (req) => {
+            if (!req.data.event_ID) return;
+            const [{ max }] = await SELECT.from(Questions.drafts).columns('max(position) as max').where({ event_ID: req.data.event_ID });
+            req.data.position = (max || 0) + 10;
+        });
+
+        // Move a question up or down: renumber the questions of the event, swapping
+        // the neighbours. Works on the draft while editing and on the active data.
+        const move = (step) => async (req) => {
+            const key = req.params.at(-1);
+            const ID = typeof key === 'object' ? key.ID : key;
+            const entity = req.target;
+            const me = await SELECT.one.from(entity).columns('ID', 'event_ID').where({ ID });
+            const rows = await SELECT.from(entity).columns('ID').where({ event_ID: me.event_ID }).orderBy('position', 'ID');
+            const i = rows.findIndex((r) => r.ID === ID);
+            const j = i + step;
+            if (j < 0 || j >= rows.length) return;
+            [rows[i], rows[j]] = [rows[j], rows[i]];
+            for (const [n, r] of rows.entries()) await UPDATE(entity).set({ position: (n + 1) * 10 }).where({ ID: r.ID });
+        };
+        this.on('moveUp', [Questions, Questions.drafts], move(-1));
+        this.on('moveDown', [Questions, Questions.drafts], move(1));
+
         this.on('copyQuestions', async (req) => {
             const { Events, Questions } = cds.entities('sitnl');
             const to = await SELECT.one.from(Events).columns('ID').where({ code: req.data.target });

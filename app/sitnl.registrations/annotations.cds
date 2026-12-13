@@ -54,13 +54,26 @@ annotate service.Registrations with {
 annotate service.Registrations with {
     event @title : 'Event'
         @Common.Text : { $value : event.title, ![@UI.TextArrangement] : #TextOnly }
+        // Drop-down (not a dialog), newest event first
+        @Common.ValueListWithFixedValues : true
         @Common.ValueList : {
-            CollectionPath : 'Events',
-            Parameters     : [
+            CollectionPath                : 'Events',
+            PresentationVariantQualifier  : 'newestFirst',
+            Parameters                    : [
                 { $Type : 'Common.ValueListParameterInOut', LocalDataProperty : event_ID, ValueListProperty : 'ID' },
                 { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'title' },
+                { $Type : 'Common.ValueListParameterDisplayOnly', ValueListProperty : 'eventDate' },
             ],
         };
+};
+
+annotate service.Events with @UI.PresentationVariant #newestFirst : {
+    SortOrder : [ { Property : eventDate, Descending : true } ],
+};
+
+// In the Event drop-down: the title is the text, the date an extra column
+annotate service.Events with {
+    ID        @Common.Text : { $value : title, ![@UI.TextArrangement] : #TextOnly };
 };
 
 

@@ -139,21 +139,6 @@ modules:
       - name: sitnl-service-destination
         parameters:
           content-target: true
-  - name: sitnl-launchpad
-    type: html5
-    path: build/launchpad
-    build-parameters:
-      builder: custom
-      commands:
-        - npm install
-        - >-
-          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
-          --include-task=generateCachebusterInfo
-        - bash -c "cd dist && npx bestzip ../../../build/dist/launchpad.zip *"
-        - rm -rf dist
-      _artifactName: launchpad.zip
-      supported-platforms: []
-      build-result: ../../build/dist
   - name: sitnl-sitnl.registrations
     type: html5
     path: app/sitnl.registrations
@@ -196,10 +181,6 @@ modules:
           artifacts:
             - sitnlsponsors.zip
           target-path: resources
-        - name: sitnl-launchpad
-          artifacts:
-            - launchpad.zip
-          target-path: resources
         - name: sitnl-sitnl.registrations
           artifacts:
             - sitnlregistrations.zip
@@ -227,7 +208,7 @@ resources:
         xsappname: sitnl-${space}
         role-collections:
           - name: sitNL Organizer
-            description: Manage sitNL sponsors and view visitor registrations
+            description: "Backend: read and edit sitNL data (sponsors, events, registrations). Also needs 'sitnl_organizer' for the Work Zone tiles."
             role-template-references:
               - $XSAPPNAME.Organizer
   # Separate technical client for the Netlify Function that submits registrations.

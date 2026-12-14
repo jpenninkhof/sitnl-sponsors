@@ -29,7 +29,15 @@
           "signature": {
             "parameters": {},
             "additionalParameters": "allowed"
-          }
+          },
+          "subTitle": "{{flpSubTitle}}",
+          "icon": "sap-icon://group",
+          "indicatorDataSource": {
+            "dataSource": "mainService",
+            "path": "Registrations/$count?$filter=event/open%20eq%20true",
+            "refresh": 300
+          },
+          "tileType": "sap.ushell.ui.tile.DynamicTile"
         }
       }
     }

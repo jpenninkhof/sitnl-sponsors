@@ -34,7 +34,15 @@
           "signature": {
             "parameters": {},
             "additionalParameters": "allowed"
-          }
+          },
+          "subTitle": "{{flpSubTitle}}",
+          "icon": "sap-icon://heart",
+          "indicatorDataSource": {
+            "dataSource": "mainService",
+            "path": "EventSponsors/$count?$filter=event/open%20eq%20true",
+            "refresh": 300
+          },
+          "tileType": "sap.ushell.ui.tile.DynamicTile"
         }
       }
     }
@@ -159,7 +167,10 @@
                 "events/@com.sap.vocabularies.UI.v1.LineItem": {
                   "tableSettings": {
                     "type": "ResponsiveTable",
-                    "creationMode": { "name": "Inline", "createAtEnd": true }
+                    "creationMode": {
+                      "name": "Inline",
+                      "createAtEnd": true
+                    }
                   }
                 }
               }

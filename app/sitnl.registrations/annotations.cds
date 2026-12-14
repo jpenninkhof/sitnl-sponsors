@@ -27,7 +27,7 @@ annotate service.Registrations with @(
     ],
     UI.Facets : [
         { $Type : 'UI.ReferenceFacet', ID : 'Visitor', Label : 'Visitor', Target : '@UI.FieldGroup#Visitor' },
-        { $Type : 'UI.ReferenceFacet', ID : 'Answers', Label : 'Answers', Target : 'answers/@UI.LineItem' },
+        { $Type : 'UI.ReferenceFacet', ID : 'Answers', Label : 'Answers', Target : 'answerRows/@UI.LineItem' },
         { $Type : 'UI.ReferenceFacet', ID : 'Admin', Label : 'Administration', Target : '@UI.FieldGroup#Admin' },
     ],
     UI.FieldGroup #Visitor : { Data : [
@@ -74,21 +74,19 @@ annotate service.Events with {
 };
 
 
-annotate service.Answers with @(
+annotate service.AnswerRows with @(
     UI.PresentationVariant : { SortOrder : [ { Property : position } ], Visualizations : [ '@UI.LineItem' ] },
     UI.LineItem : [
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : value },
     ],
 );
-annotate service.Answers with {
-    ID           @UI.Hidden;
-    registration @UI.Hidden;
-    question     @UI.Hidden;
-    code         @UI.Hidden;
-    position     @UI.Hidden;
-    label        @title : 'Question';
-    value        @title : 'Answer' @UI.MultiLineText;
+annotate service.AnswerRows with {
+    registration_ID @UI.Hidden;
+    question_ID     @UI.Hidden;
+    position        @UI.Hidden;
+    label           @title : 'Question';
+    value           @title : 'Answer' @UI.MultiLineText;
 };
 
 annotate service.exportRegistrations with (

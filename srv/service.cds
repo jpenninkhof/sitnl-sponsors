@@ -55,15 +55,35 @@ service sitnlSrv
     }
     @restrict : [ { grant : [ 'READ', 'DELETE' ], to : 'Organizer' } ]
     entity Registrations as
-        projection on my.Registrations;
+        projection on my.Registrations {
+            *,
+            // All questions of the event with the answer (if any), in form order
+            answerRows : Association to many AnswerRows on answerRows.registration_ID = $self.ID
+        };
+
+    /**
+     * What the organizers see per registration: every question of the event in
+     * form order, with the answer. Unanswered questions are not stored; they
+     * show up here with an empty answer. Conditional questions only show when
+     * they were answered.
+     */
+    @readonly
+    entity AnswerRows as
+        select from my.Registrations as r
+        join my.Questions as q on q.event.ID = r.event.ID
+        left join my.Answers as a on a.registration.ID = r.ID and a.question.ID = q.ID
+        {
+            key r.ID as registration_ID : UUID,
+            key q.ID as question_ID : UUID,
+            q.position as position : Integer,
+            q.label as label : String(200),
+            a.value as value : String(2000)
+        }
+        where a.ID is not null or q.showIfCode is null or q.showIfCode = '';
 
     @readonly
     entity Answers as
-        projection on my.Answers {
-            *,
-            // Order of the question on the form, so answers show in that order
-            question.position as position : Integer
-        };
+        projection on my.Answers;
 
     /**
      * Adds questions to an event, copied from another event. Leave the source

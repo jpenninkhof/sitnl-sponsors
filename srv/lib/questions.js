@@ -46,8 +46,8 @@ function check(questions, raw) {
         const missing = q.type === 'yesno' ? value !== 'yes' : !value;
         if (q.required && missing) return { error: `Please answer: ${q.label}` };
         accepted[q.code] = value;
-        // Unanswered questions are stored too (empty), so the organizers see them
-        result.push({ question: q.ID, code: q.code, label: q.label, value: value.split('\n').join('; ') });
+        // An unanswered optional question is not stored; yes/no always is.
+        if (value) result.push({ question: q.ID, code: q.code, label: q.label, value: value.split('\n').join('; ') });
     }
     return { answers: result };
 }

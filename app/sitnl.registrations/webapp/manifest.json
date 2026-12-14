@@ -139,6 +139,13 @@
                     "condensedTableLayout": true
                   },
                   "actions": {
+                    "Refresh": {
+                      "press": "sitnl.registrations.ext.Refresh.onRefresh",
+                      "visible": true,
+                      "enabled": true,
+                      "text": "Refresh",
+                      "requiresSelection": false
+                    },
                     "ExportCsv": {
                       "press": "sitnl.registrations.ext.Export.onExport",
                       "visible": true,

@@ -5,6 +5,12 @@ const { slug, unique } = require('./lib/slug');
 
 module.exports = class sitnlSrv extends cds.ApplicationService {
     init() {
+        // The answers of a registration always show in the order of the form,
+        // whatever sorting the client asks for
+        this.before('READ', 'AnswerRows', (req) => {
+            if (req.query.SELECT) req.query.SELECT.orderBy = [{ ref: ['position'], sort: 'asc' }, { ref: ['question_ID'], sort: 'asc' }];
+        });
+
         this.on('purgeRegistrations', async (req) => {
             if (req.data.confirmation !== 'DELETE') {
                 return req.error(400, 'Type DELETE to remove the registrations.');

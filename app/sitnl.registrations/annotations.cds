@@ -13,10 +13,12 @@ annotate service.Registrations with @(
         Visualizations : [ '@UI.LineItem' ],
     },
     UI.LineItem : [
-        { $Type : 'UI.DataField', Value : event_ID, ![@HTML5.CssDefaults] : { width : '12rem' } },
-        { $Type : 'UI.DataField', Value : name },
-        { $Type : 'UI.DataField', Value : email },
-        { $Type : 'UI.DataField', Value : createdAt, Label : 'Registered on' },
+        // Name first and most important: it stays visible when the list is
+        // narrow (two-pane view); the other columns pop in below it
+        { $Type : 'UI.DataField', Value : name, ![@UI.Importance] : #High },
+        { $Type : 'UI.DataField', Value : event_ID, ![@UI.Importance] : #Medium, ![@HTML5.CssDefaults] : { width : '12rem' } },
+        { $Type : 'UI.DataField', Value : email, ![@UI.Importance] : #Low },
+        { $Type : 'UI.DataField', Value : createdAt, Label : 'Registered on', ![@UI.Importance] : #Low },
         {
             $Type  : 'UI.DataFieldForAction',
             Action : 'sitnlSrv.EntityContainer/purgeRegistrations',
@@ -73,7 +75,7 @@ annotate service.Events with {
 
 
 annotate service.Answers with @(
-    UI.PresentationVariant : { SortOrder : [ { Property : code } ], Visualizations : [ '@UI.LineItem' ] },
+    UI.PresentationVariant : { SortOrder : [ { Property : position } ], Visualizations : [ '@UI.LineItem' ] },
     UI.LineItem : [
         { $Type : 'UI.DataField', Value : label },
         { $Type : 'UI.DataField', Value : value },
@@ -84,6 +86,7 @@ annotate service.Answers with {
     registration @UI.Hidden;
     question     @UI.Hidden;
     code         @UI.Hidden;
+    position     @UI.Hidden;
     label        @title : 'Question';
     value        @title : 'Answer' @UI.MultiLineText;
 };

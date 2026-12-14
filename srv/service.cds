@@ -59,7 +59,11 @@ service sitnlSrv
 
     @readonly
     entity Answers as
-        projection on my.Answers;
+        projection on my.Answers {
+            *,
+            // Order of the question on the form, so answers show in that order
+            question.position as position : Integer
+        };
 
     /**
      * Adds questions to an event, copied from another event. Leave the source
